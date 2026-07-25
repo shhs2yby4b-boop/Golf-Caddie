@@ -205,6 +205,7 @@
 
   /* ---- course strategy ---- */
   .course-toolbar{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:20px;}
+  .save-bar{ border:1px solid var(--lcd-dim); }
   select{
     background:var(--panel); border:1px solid var(--line); color:var(--bone); border-radius:7px;
     padding:9px 12px; font-family:'Inter',sans-serif; font-size:13.5px;
@@ -307,8 +308,8 @@
           </div>
           <div class="field-row">
             <div class="field">
-              <label>Elevation change (ft, + up / − down)</label>
-              <input type="number" id="inElev" value="0">
+              <label>Elevation angle (°, + up / − down)</label>
+              <input type="number" id="inElev" value="0" step="0.5" min="-40" max="40">
             </div>
             <div class="field">
               <label>Wind speed (mph)</label>
@@ -378,12 +379,24 @@
       <span class="course-meta" id="courseMeta"></span>
     </div>
 
+    <div class="card save-bar" id="saveBar" style="margin-bottom:16px;">
+      <div class="field" style="margin-bottom:10px;">
+        <label>Course name</label>
+        <input type="text" id="courseNameInput" placeholder="Name this course">
+      </div>
+      <div class="scan-row">
+        <button class="btn primary" id="saveCourseBtn">💾 Save Course</button>
+        <button class="btn danger" id="deleteCourseBtn" style="display:none;">Delete This Course</button>
+      </div>
+      <div class="scan-status" id="courseSaveStatus"></div>
+    </div>
+
     <div class="scan-card">
       <h2>📷 Scan a Scorecard</h2>
-      <p>Upload one or two photos (front nine / back nine) or a PDF of a scorecard — I'll read the hole-by-hole par and yardage straight into "My Course." If several tee boxes are printed, I'll default to the longest/championship column.</p>
+      <p>Upload one or two photos (front nine / back nine) or a PDF of a scorecard — I'll read the hole-by-hole par and yardage and save it as a new course in your library. If several tee boxes are printed, I'll default to the longest/championship column.</p>
       <div class="scan-row">
         <input type="file" id="scorecardFiles" accept="image/*,application/pdf" multiple>
-        <button class="btn primary" id="scanBtn">Scan &amp; Populate</button>
+        <button class="btn primary" id="scanBtn">Scan &amp; Save</button>
       </div>
       <div class="scan-status" id="scanStatus"></div>
     </div>
@@ -402,8 +415,8 @@
         </div>
       </div>
       <div class="checks" id="hazardChecks"></div>
-      <button class="btn primary" id="addHoleBtn">+ Add Hole to My Course</button>
-      <button class="btn danger" id="clearCourseBtn" style="margin-left:8px;">Clear My Course</button>
+      <button class="btn primary" id="addHoleBtn">+ Add Hole</button>
+      <button class="btn danger" id="clearCourseBtn" style="margin-left:8px;">Clear Holes</button>
     </div>
 
     <div id="holesHolder"></div>
@@ -436,7 +449,7 @@
     </div>
   </section>
 
-  <footer>Distance adjustments use standard rules of thumb (≈1 yd per 3 ft of elevation, ≈1.1%/mph into the wind, ≈0.6%/mph downwind, ≈2 yds per 10°F below 70°F, ≈1.9% per 1,000 ft of altitude) — treat the number as a planning estimate, not a laser-precise figure. Pebble Beach yardages are from a public championship-tee scorecard; hazard notes are general course knowledge, not live GPS data. Add any other course yourself from its posted scorecard, by scanning a photo, or from GPS. The handicap index is an unofficial estimate using a simplified version of the World Handicap System formula — not a verified GHIN handicap.</footer>
+  <footer>Distance adjustments use standard rules of thumb (elevation is entered as the slope angle in degrees and weighted by both that angle and shot distance, so the same angle plays bigger on a longer shot and a steep angle plays more than a flat rule would suggest; ≈1.1%/mph into the wind; ≈0.6%/mph downwind; ≈2 yds per 10°F below 70°F; ≈1.9% per 1,000 ft of altitude) — treat the number as a planning estimate, not a laser-precise figure. Pebble Beach yardages are from a public championship-tee scorecard; hazard notes are general course knowledge, not live GPS data. Add any other course yourself from its posted scorecard, by scanning a photo, or from GPS. The handicap index is an unofficial estimate using a simplified version of the World Handicap System formula — not a verified GHIN handicap.</footer>
 </div>
 
 <script>
@@ -487,10 +500,19 @@ const COURSES = {
       {n:17,par:3,yards:178,hazards:['Water Left','Greenside Bunkers']},
       {n:18,par:5,yards:543,hazards:['Water Left','Out of Bounds']}
     ]
-  },
-  custom: { name:'My Course', par:0, holes:[] }
+  }
 };
-let selectedCourse = 'pebble';
+let SAVED_COURSES = {};                                  // id -> {id, name, par, holes}
+let DRAFT_COURSE = { name:'Untitled Course', par:0, holes:[] };
+let selectedCourse = 'pebble';                            // 'pebble' | 'draft' | a SAVED_COURSES key
+
+function currentCourseObj(){
+  if(selectedCourse === 'pebble') return COURSES.pebble;
+  if(selectedCourse === 'draft') return DRAFT_COURSE;
+  return SAVED_COURSES[selectedCourse] || DRAFT_COURSE;
+}
+function isEditableCourse(){ return selectedCourse !== 'pebble'; }
+function isSavedCourse(){ return selectedCourse !== 'pebble' && selectedCourse !== 'draft'; }
 
 /* ================= HELPERS ================= */
 function recommendClub(bag, yardage){
@@ -553,7 +575,7 @@ const SHOT_TYPES = [
   {id:'fade', name:'Controlled Fade', desc:'Left-to-right shot shape. Useful to work around a dogleg right, to hold into a right-to-left crosswind, or on a green sloping left-to-right.'}
 ];
 
-function suggestShotType(base, windMph, windKey, elevFt){
+function suggestShotType(base, windMph, windKey, elevAngleDeg){
   if(base > 0 && base <= 40){
     return {type:'bump_run', why:'Short-game distance — a low running shot is usually the safest way to control it.'};
   }
@@ -572,8 +594,8 @@ function suggestShotType(base, windMph, windKey, elevFt){
   if(windKey==='crossRight' || windKey==='intoRight' || windKey==='helpingRight'){
     return {type:'fade', why:'Wind is drifting left-to-right — a controlled fade fights it and holds the line.'};
   }
-  if(elevFt >= 20){
-    return {type:'high_soft', why:'Big uphill shot — extra height helps the ball land soft on the shelf.'};
+  if(elevAngleDeg >= 8){
+    return {type:'high_soft', why:`Steep uphill angle (${Math.round(elevAngleDeg*10)/10}°) — extra height helps the ball land soft on the shelf.`};
   }
   return {type:'stock', why:'Conditions are neutral — no reason to take the ball off its normal flight.'};
 }
@@ -589,13 +611,21 @@ renderGlossary();
 
 function updatePlanner(){
   const base = parseFloat(document.getElementById('inYards').value) || 0;
-  const elev = parseFloat(document.getElementById('inElev').value) || 0;
+  const elevDeg = parseFloat(document.getElementById('inElev').value) || 0;
   const wind = parseFloat(document.getElementById('inWind').value) || 0;
   const temp = parseFloat(document.getElementById('inTemp').value);
   const tempF = isNaN(temp) ? 70 : temp;
   const alt = parseFloat(document.getElementById('inAlt').value) || 0;
 
-  const elevAdj = elev/3;
+  // Elevation: the input IS the slope angle now (degrees, + up / − down) — many
+  // rangefinders show this directly. The same angle implies more raw feet of
+  // rise on a longer shot, and steep angles play more than a flat 1yd/3ft rule
+  // would suggest, so both effects are captured here.
+  const signedAngle = elevDeg;
+  const impliedRiseYd = base * Math.tan(elevDeg * Math.PI/180); // rise implied by angle + distance
+  const angleMultiplier = 1 + Math.abs(elevDeg) * 0.06; // steeper angle = extra amplification
+  const elevAdj = impliedRiseYd * angleMultiplier;
+
   const windFactor = windDirActive ? WIND_FACTOR[windDirActive] : 0;
   const windAdj = base * 0.011 * wind * windFactor;
   const tempAdj = (70 - tempF) * 0.2;
@@ -607,7 +637,7 @@ function updatePlanner(){
   document.getElementById('bigYardage').innerHTML = `${adjusted}<span>YDS</span>`;
   document.getElementById('clubBadge').textContent = club.club;
 
-  const suggestion = suggestShotType(base, wind, windDirActive, elev);
+  const suggestion = suggestShotType(base, wind, windDirActive, signedAngle);
   const shotDef = SHOT_TYPES.find(s=>s.id===suggestion.type);
   document.getElementById('shotTypeBadge').innerHTML = `
     <div class="stname">${shotDef.name}</div>
@@ -616,7 +646,7 @@ function updatePlanner(){
 
   document.getElementById('breakdown').innerHTML = `
     <div>Base yardage &nbsp;<b>${base||0}</b></div>
-    <div>Elevation &nbsp;<b>${elevAdj>=0?'+':''}${round1(elevAdj)}</b></div>
+    <div>Elevation angle &nbsp;<b>${signedAngle>=0?'+':''}${round1(signedAngle)}°</b> &nbsp;→&nbsp; <b>${elevAdj>=0?'+':''}${round1(elevAdj)}</b></div>
     <div>Wind &nbsp;<b>${windAdj>=0?'+':''}${round1(windAdj)}</b>${windDirActive?'':' <span style="opacity:.6">(pick a direction)</span>'}</div>
     <div>Temperature &nbsp;<b>${tempAdj>=0?'+':''}${round1(tempAdj)}</b></div>
     <div>Altitude &nbsp;<b>${round1(altAdj)}</b></div>
@@ -626,8 +656,8 @@ function updatePlanner(){
   if(wind>=8 && windDirActive==='into') tips.push('Strong headwind — take one extra club and swing at about 80%. Flighting it down holds up better than swinging harder.');
   if(wind>=6 && windDirActive==='helping') tips.push('Helping wind will flatten spin — expect less stopping power, so plan for extra roll on the green.');
   if(windDirActive && WIND_AIM_TIP[windDirActive]) tips.push(WIND_AIM_TIP[windDirActive]);
-  if(elev>=15) tips.push('Meaningful uphill shot — ball flies higher and lands soft. Commit to a full, smooth swing with the extra club.');
-  if(elev<=-15) tips.push('Downhill shot — ball flies flatter and releases more. Take less club and let it run to the number.');
+  if(signedAngle>=6) tips.push(`Steep uphill angle (${signedAngle>=0?'+':''}${round1(signedAngle)}°) — ball flies higher and lands soft. Commit to a full, smooth swing with the extra club rather than easing off.`);
+  if(signedAngle<=-6) tips.push(`Steep downhill angle (${round1(signedAngle)}°) — ball flies flatter and releases hard. Take less club than the raw number suggests and let it run.`);
   if(tempF<=50) tips.push('Cold air is dense — the ball will fly noticeably dead. Don\'t be surprised if a "normal" swing comes up short.');
   if(alt>=3000) tips.push('Thin mountain air — expect extra carry and a flatter ball flight than at sea level.');
   if(tips.length===0) tips.push('Conditions are fairly neutral — play your stock number with your normal club.');
@@ -726,11 +756,6 @@ function fileToBase64(file){
   });
 }
 
-function updateCustomOptionLabel(){
-  const opt = document.querySelector('#courseSelect option[value="custom"]');
-  if(opt) opt.textContent = COURSES.custom.holes.length ? COURSES.custom.name : 'My Course (custom)';
-}
-
 async function scanScorecard(){
   const input = document.getElementById('scorecardFiles');
   const files = Array.from(input.files || []);
@@ -776,22 +801,24 @@ async function scanScorecard(){
 
     if(!parsed.holes || !parsed.holes.length) throw new Error('No holes parsed from response');
 
-    COURSES.custom.holes = parsed.holes.map(h => ({
-      n: h.n, par: h.par, yards: h.yards, note:'', hazards: []
-    }));
-    COURSES.custom.par = COURSES.custom.holes.reduce((s,h)=> s + (h.par||0), 0);
-    COURSES.custom.name = parsed.courseName || 'My Course (scanned)';
-    selectedCourse = 'custom';
-    document.getElementById('courseSelect').value = 'custom';
-    updateCustomOptionLabel();
+    const holes = parsed.holes.map(h => ({ n: h.n, par: h.par, yards: h.yards, note:'', hazards: [] }));
+    const name = parsed.courseName || 'Scanned Course';
+    const id = 'course_' + Date.now();
+    SAVED_COURSES[id] = { id, name, par: holes.reduce((s,h)=>s+(h.par||0),0), holes };
+    await persistCourses();
+
+    selectedCourse = id;
+    refreshCourseSelectOptions();
+    document.getElementById('courseSelect').value = id;
+    document.getElementById('courseNameInput').value = name;
     renderHoles();
 
     statusEl.style.color = 'var(--lcd)';
-    statusEl.textContent = `Loaded ${COURSES.custom.holes.length} holes from "${COURSES.custom.name}". The scan only reads par and yardage — click "Edit tags" on any hole below to add hazards for strategy notes.`;
+    statusEl.textContent = `Saved "${name}" with ${holes.length} holes to your course library. The scan only reads par and yardage — click "Edit tags" on any hole below to add hazards for strategy notes.`;
   } catch(err){
     console.error(err);
     statusEl.style.color = 'var(--flag)';
-    statusEl.textContent = `Couldn't read that scorecard ("${err.message}"). Try a sharper, well-lit photo (or a straight-on PDF), or use the search or manual options.`;
+    statusEl.textContent = `Couldn't read that scorecard ("${err.message}"). Try a sharper, well-lit photo (or a straight-on PDF), or use the manual option below.`;
   } finally {
     btn.disabled = false;
   }
@@ -799,13 +826,59 @@ async function scanScorecard(){
 document.getElementById('scanBtn').addEventListener('click', scanScorecard);
 
 /* ================= COURSE STRATEGY ================= */
-function initCourseSelect(){
+function refreshCourseSelectOptions(){
   const sel = document.getElementById('courseSelect');
-  sel.innerHTML = `<option value="pebble">Pebble Beach Golf Links</option><option value="custom">My Course (custom)</option>`;
+  const savedOptions = Object.values(SAVED_COURSES)
+    .sort((a,b)=> a.name.localeCompare(b.name))
+    .map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+  sel.innerHTML = `<option value="pebble">Pebble Beach Golf Links</option>${savedOptions}<option value="draft">+ New Course (unsaved)</option>`;
   sel.value = selectedCourse;
-  sel.addEventListener('change', ()=>{ selectedCourse = sel.value; renderHoles(); });
 }
-initCourseSelect();
+
+function onCourseChange(){
+  const sel = document.getElementById('courseSelect');
+  selectedCourse = sel.value;
+  document.getElementById('courseNameInput').value = (selectedCourse==='pebble') ? '' : currentCourseObj().name;
+  document.getElementById('deleteCourseBtn').style.display = isSavedCourse() ? 'inline-block' : 'none';
+  const saveBar = document.getElementById('saveBar');
+  saveBar.style.display = (selectedCourse==='pebble') ? 'none' : 'block';
+  document.getElementById('courseSaveStatus').textContent = '';
+  renderHoles();
+}
+document.getElementById('courseSelect').addEventListener('change', onCourseChange);
+
+document.getElementById('saveCourseBtn').addEventListener('click', async ()=>{
+  const statusEl = document.getElementById('courseSaveStatus');
+  const name = document.getElementById('courseNameInput').value.trim() || 'Untitled Course';
+  const obj = currentCourseObj();
+  obj.name = name;
+  obj.par = obj.holes.reduce((s,h)=>s+h.par,0);
+
+  if(selectedCourse === 'draft'){
+    const id = 'course_' + Date.now();
+    SAVED_COURSES[id] = { id, name, par: obj.par, holes: obj.holes };
+    DRAFT_COURSE = { name:'Untitled Course', par:0, holes:[] };
+    selectedCourse = id;
+  }
+  await persistCourses();
+  refreshCourseSelectOptions();
+  document.getElementById('courseSelect').value = selectedCourse;
+  document.getElementById('deleteCourseBtn').style.display = 'inline-block';
+  renderHoles();
+  statusEl.style.color = 'var(--lcd)';
+  statusEl.textContent = `Saved "${name}" to your course library.`;
+});
+
+document.getElementById('deleteCourseBtn').addEventListener('click', async ()=>{
+  if(!isSavedCourse()) return;
+  const name = currentCourseObj().name;
+  if(!confirm(`Delete "${name}" from your course library? This can't be undone.`)) return;
+  delete SAVED_COURSES[selectedCourse];
+  await persistCourses();
+  selectedCourse = 'pebble';
+  refreshCourseSelectOptions();
+  onCourseChange();
+});
 
 function buildHazardChecks(){
   const wrap = document.getElementById('hazardChecks');
@@ -820,25 +893,33 @@ function buildHazardChecks(){
 }
 buildHazardChecks();
 
-document.getElementById('addHoleBtn').addEventListener('click', ()=>{
+document.getElementById('addHoleBtn').addEventListener('click', async ()=>{
+  if(!isEditableCourse()){
+    document.getElementById('courseSaveStatus').style.color = 'var(--flag)';
+    document.getElementById('courseSaveStatus').textContent = 'Pebble Beach is a built-in preset — switch to "+ New Course" or one of your saved courses to add holes.';
+    return;
+  }
   const par = parseInt(document.getElementById('bPar').value);
   const yards = parseFloat(document.getElementById('bYards').value) || 0;
   const note = document.getElementById('bNote').value.trim();
-  const n = COURSES.custom.holes.length + 1;
-  COURSES.custom.holes.push({n, par, yards, note, hazards:[...activeHazards]});
-  COURSES.custom.par = COURSES.custom.holes.reduce((s,h)=>s+h.par,0);
+  const obj = currentCourseObj();
+  const n = obj.holes.length + 1;
+  obj.holes.push({n, par, yards, note, hazards:[...activeHazards]});
+  obj.par = obj.holes.reduce((s,h)=>s+h.par,0);
   activeHazards = new Set();
   buildHazardChecks();
   document.getElementById('bYards').value = 400;
   document.getElementById('bNote').value = '';
-  selectedCourse = 'custom';
-  document.getElementById('courseSelect').value = 'custom';
-  updateCustomOptionLabel();
+  if(isSavedCourse()) await persistCourses();
   renderHoles();
 });
-document.getElementById('clearCourseBtn').addEventListener('click', ()=>{
-  COURSES.custom.holes = [];
-  COURSES.custom.par = 0;
+
+document.getElementById('clearCourseBtn').addEventListener('click', async ()=>{
+  if(!isEditableCourse()) return;
+  const obj = currentCourseObj();
+  obj.holes = [];
+  obj.par = 0;
+  if(isSavedCourse()) await persistCourses();
   renderHoles();
 });
 
@@ -899,7 +980,7 @@ function holeCard(hole, idx){
 }
 
 function renderHoles(){
-  const course = COURSES[selectedCourse];
+  const course = currentCourseObj();
   document.getElementById('courseMeta').textContent = course.holes.length
     ? `Par ${course.par} · ${course.holes.reduce((s,h)=>s+h.yards,0)} yards · ${course.holes.length} holes`
     : '';
@@ -918,70 +999,73 @@ function renderHoles(){
     });
   });
   holder.querySelectorAll('.tag-editor .chk').forEach(chip=>{
-    chip.addEventListener('click', ()=>{
+    chip.addEventListener('click', async ()=>{
       const holeIdx = +chip.dataset.hole;
       const h = chip.dataset.h;
       const hole = course.holes[holeIdx];
       const pos = hole.hazards.indexOf(h);
       if(pos>=0) hole.hazards.splice(pos,1); else hole.hazards.push(h);
+      if(isSavedCourse()) await persistCourses();
       renderHoles();
     });
   });
 }
 
-/* ================= SCORE TRACKER ================= */
-let ROUNDS = [];
-
+/* ================= STORAGE (shared by courses + rounds) ================= */
 // window.storage only exists inside Claude's artifact runtime. When this file
 // is self-hosted (e.g. GitHub Pages, Netlify) so it can be added to the phone's
 // home screen with its own name/icon, that API isn't present — fall back to
-// the browser's own localStorage so rounds still persist on that device.
+// the browser's own localStorage so data still persists on that device.
 const HAS_CLAUDE_STORAGE = (typeof window !== 'undefined' && !!window.storage);
 
-async function storageGetRounds(){
+async function storageGetJSON(key, fallback){
   if(HAS_CLAUDE_STORAGE){
     try{
-      const res = await window.storage.get('golf-rounds', false);
-      return (res && res.value) ? JSON.parse(res.value) : [];
+      const res = await window.storage.get(key, false);
+      return (res && res.value) ? JSON.parse(res.value) : fallback;
     } catch(e){
-      return []; // key doesn't exist yet — first time using the tracker
+      return fallback; // key doesn't exist yet
     }
   }
   try{
-    const raw = localStorage.getItem('golf-rounds');
-    return raw ? JSON.parse(raw) : [];
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
   } catch(e){
-    return [];
+    return fallback;
   }
 }
 
-async function storageSetRounds(rounds){
+async function storageSetJSON(key, value){
   if(HAS_CLAUDE_STORAGE){
-    try{
-      await window.storage.set('golf-rounds', JSON.stringify(rounds), false);
-      return true;
-    } catch(e){
-      console.error('Claude storage save failed', e);
-      return false;
-    }
+    try{ await window.storage.set(key, JSON.stringify(value), false); return true; }
+    catch(e){ console.error('Claude storage save failed', e); return false; }
   }
-  try{
-    localStorage.setItem('golf-rounds', JSON.stringify(rounds));
-    return true;
-  } catch(e){
-    console.error('localStorage save failed', e);
-    return false;
+  try{ localStorage.setItem(key, JSON.stringify(value)); return true; }
+  catch(e){ console.error('localStorage save failed', e); return false; }
+}
+
+async function loadCourses(){
+  SAVED_COURSES = await storageGetJSON('golf-courses', {});
+}
+async function persistCourses(){
+  const ok = await storageSetJSON('golf-courses', SAVED_COURSES);
+  if(!ok){
+    const statusEl = document.getElementById('courseSaveStatus');
+    if(statusEl){ statusEl.style.color='var(--flag)'; statusEl.textContent='Saved for this session, but persistent storage failed — this course may not survive a reload.'; }
   }
 }
+
+/* ================= SCORE TRACKER ================= */
+let ROUNDS = [];
 
 async function loadRounds(){
-  ROUNDS = await storageGetRounds();
+  ROUNDS = await storageGetJSON('golf-rounds', []);
   renderRoundHistory();
   renderHandicap();
 }
 
 async function persistRounds(){
-  const ok = await storageSetRounds(ROUNDS);
+  const ok = await storageSetJSON('golf-rounds', ROUNDS);
   if(!ok){
     const statusEl = document.getElementById('roundStatus');
     if(statusEl){ statusEl.style.color='var(--flag)'; statusEl.textContent='Saved for this session, but persistent storage failed — round may not survive a reload.'; }
@@ -1028,7 +1112,7 @@ function renderHandicap(){
 
 function renderRoundScoreEntry(){
   const holder = document.getElementById('roundScoreEntry');
-  const course = COURSES[selectedCourse];
+  const course = currentCourseObj();
   if(course && course.holes.length > 0){
     holder.innerHTML = `<label style="display:block; font-family:'Share Tech Mono',monospace; font-size:11px; color:var(--bone-dim); text-transform:uppercase; letter-spacing:.06em; margin:14px 0 6px;">Hole-by-hole — ${course.name}</label>
       <div class="hole-score-grid">${course.holes.map(h=>`
@@ -1131,7 +1215,14 @@ document.querySelectorAll('.tabbtn').forEach(btn=>{
 
 /* ================= INIT ================= */
 updatePlanner();
-renderHoles();
+document.getElementById('saveBar').style.display = 'none'; // hidden by default: starts on Pebble Beach (read-only preset)
+
+(async function initCourses(){
+  await loadCourses();
+  refreshCourseSelectOptions();
+  renderHoles();
+})();
+
 loadRounds();
 </script>
 </body>
