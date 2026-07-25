@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Caddie Console — Shot &amp; Course Strategy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0E1A15">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Caddie Console">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Caddie%20Console%22%2C%22short_name%22%3A%22Caddie%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230E1A15%22%2C%22theme_color%22%3A%22%230E1A15%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage/png%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAKUElEQVR4nO2dy24URxSGz1jec3E2SRSuNkbhIsg%2BgfAQWcWwBIFBvEACJG/AxYIlJqs8RALOPomwiTCXCLIgm6CIJ3AWTg81PdX3OnXq1Pk/aaTBNN3VVf9Xdbp7Bo8oMT5Y3Lcl3QbAxz%2Bbr0bSbXARbczcob0Iu3HePnstmsHoB0foQRUSMkQ7IIIPuhBLBvaDIPhgCNwisO0cwQch4RIh%2BE4RfMBJaBFmQu4M4QfchM5YEJsQfCBBiNVg8AqA8AMpQmRvkAAIP5BmaAZ7C4Dwg1QYksVeAiD8IDX6ZrKzAAg/SJU%2B2ewkAMIPUqdrRlsLgPADLXTJaisBEH6gjbaZbRQA4QdaaZPdoB%2BFAEAbtY%2BSMfvz8vXmtfH7HxZvCLYkb%2Bo%2BMlG5AiD8IBfqsowSCJjGKwBmf5AbVZnGCgBMMyUAZn%2BQK75sz05thfjLgH4XYUKAuQXM/qE5cvHzQds9WfklZHPMM7ewd%2Bvt8/e3RadXANCbtmEfuk9IEY6xAHMLe7awDnfjyMUvhI47KcWTlTWRdmhlbmHP1tvnf42IsAJ0pk/oqwJ68uqZ2m3aHsvdDjJ0AwK0pE0YQ4evan91bSn%2BDiK0Y5aoKH%2BAj6bgSwTNPWZV%2ByBCPUUZhBWggrrgpxSqJhkgQj0QoERV8DUEqE4GiOAHAvyP5uD7KNoNEeoxL0BuwS8DEeqZsXwB7Av/k5W1LENRdV5SzzJSYG5hz5bZT4NWhT93IMEk5kogq8F38ZVFVkuimS3a/gCEhZcv/Bsra2LtcZE4/kbFaiA9TjFfZkqgo6Xwb6yseQNgDV8/lPsqZ0wI4As/mMSqBNkLgPC3x6IEWQuA8HfHmgTZCoDw98eSBKPdGT4IQ/jDYKEfsxMg1UFbena90/YPDnXbnotU%2BzMUWQmQymB1DXtbpKRIpV85yEYA6UHiCn0VsWWQ7l8uZqceSWbAxp14g7P0/Hqr7R4stNuu7X4L4bruty8bd9bo6CVHgkxyM9o9r38FcAcmVvibAho6mLGPV4VEX3OiXoCJWYn4B6UuiLFCKNmG2P3NTVYCcA5GVehihb4KiXbltAqoFkAy/NLBLxO7jblIoPZJcHkp5kJD%2BIn8bWp7gT6UWGPBwWj3/CcqV4Cjl06N32/cecRyjKXnk7%2B368HCNZbjhCZWu2OMATcqBeDu%2BHKAiPSEvyDWOWiXQG0JxIVv9tQWfiJ/u31SWEedAJwzjtaSpw5uCdwxcMdGC%2BoEiEUO4S/I6VxCo0qAWLN/joFxzwmrwHtUCcBF7uEv4JRAK2oE4Jr9LQch5LlrXQXUCMBBjhe9TeDO0CSmBXCxEP4CS%2BfahAoBOMof6zOfS6i%2B0FgGqRCAG4szosVz9mFSACt3fZrAXSEFAmj/rIk1tJVByQsQGsz%2Bk1hfBcwJAIBL0gKEXkIx%2B/vhXAVSL4OSFsAF9b8eNI2Vnv8XKHQ7tZy3BIb6Ws0KMJSlF075M4/yp4zbJ25f5Y65X5KXAlUBg5jxgQARaZpZi7%2BHCPFI9rdEHl1%2Bf/dg/fajwftzkTifLmXF0osbIm0M2Ufrt50HYsunxPNU9TJxDXBWuKbtc3yNbdaICQFcViOXF0OCFDuEsfsmBcwJAIALBACmgQCMhChhrNTiUsxOX//H4%2ByL71ptd/Lqmd7HWJ3/tvQTufPtj1Sbt1qPURN1Yzg9RvHACgBMAwGAaUSfBNctfceWT4/fr99%2ByN8Y4GVIeaJhDLECMBKitpWsjy0AAYBpIAAwjTkBQt3Wa8uQEiZ2%2BRO7b1LAhADSdXSf42tss0aSFcC9a%2BDeTdBKl0DlED4Nd4CI8IWYqBTBrio1cgi%2BNiCAAAh6OiRbAoXGDZ3Fi70m3D6xJKgZAQDwMSP%2BpcyWX1I9tnw6rS%2B95vYK2DdTNy2kz63mlfQKsH7rYdD9rR50yqCXKIMK3L5w%2BygEoccwNEkLAAA35gTAKjAJ5%2ByvgeQFcJfQY5dPSzUDtMQdo9TLHyIFAnCAVWAb67M/kVEByliUwOI5%2B1AhAEcZZHXG8xGqL7SVP0RKBIiBpRnR0rk2YVqA8sxnIRjlc7S%2BEqoRgOtukOUAhDx3jeUPkSIBOLFyVwh3faZRJQDnM4HcJeAMv9bZn4hoRvzTSJKf2qrZ93ZgpM81zGtaaE1jwvtStQIQEa3f%2Bnn8/tjlL4Pue/XgNxN/Pvvy%2B6D7l6B8DuVzHIo7Bu7YaEGdANz4JNAogq/docOfA6NdBz4ur2EqiDHzaA1QrHZrn/2JMlkBQpdCBdpWg5izPlefx0atALFmHF%2BAUpTA16ZYK5bW2Z%2BIaLRTaQlUcNyZiR4zDsS5itDfFy6LJNoVq89jkJUARPwDUhU4ongySLYhdn9zo14AIpkZqS6EROGDGPt4VeQ0%2BxNlIgCR3MA0BbOga0C59juE3MJPlKkARPEHqG1gQxH72kO6f7kY7dyfhwBERMevlAbppswgnfuTR4b7B2QuuFPpVw6yEoAo3cHqKoVU2Muk2p%2BhyE4AovwHLRYW%2BjFLAYh0DJ67KqQy4xdo6L8QqH0S3ER5wMoDCqqxEn6ijFeAgpQH8%2BndE%2BP3hy/8LtYOl5T7i4NsV4ACLSvB07snJoSQwFr4iQwIQKRHAiI5ESyGn8hACeTiC77kQLcNOmd5lFqfxMaUAERpDXifmT6kDCn1hRTmBChIYfCHlDpDREjh3FPBrABE8kEIVet3kUH6nFPDtABE1RfEMULBcbFbJYPkeaaMeQEKJALCebenEAHBrwcClIgZmFi3O7/6Y9f4PYI/CQSooO5ZQagQcQrghp4Iwa8CAjTQ9NBsSLA4BEDwuzHauf8jCNCC41fONG7z%2BOZPnfb59O7Jvs2ZoBz6Pm2xCgToSBsRylSFcYgAvtDXHQv4gQAD6CODy4%2Bf/tv532C2DwsECEhXIdoKMF3XI/ChgADM1ElRJ0AReoSdFwggiO8a4PCF3wRaYpdZ6QaAbRB8GWanfsMNkAHjIIKJb4QBUAUEAKaBAMA0EACYBgIA00AAYBoIAEwDAYBpZvH8JQ0wDjJgBQBmeffqzWjm3as3I%2BmGACAFVgBgGggATAMBgGlmiLYvBqQbAkBMisyPg79jH74Zxs3mvXb/C8TieXw5hhsIEIm2oa8CMvBQCDBT/gEIx9Dwh9oHmMTNOi6CmQgZXEjAR%2BlL8aiC0gVjw8HECvDu1d8ogwKxeP7XJPdlnXLGUQIxEiK4CD8v3hl/x74Psd4ysHnvs1bbIfQ8%2BCocvwB7IQDIj3evpwXwlkC%2BDQHQTFWmcQ0ATFMpAFYBkAt1Wa5dASAB0E5ThlECgWxpM4E3CoBVAORMqxUAEgBttM1s6xIIEgAtdMlqp2sASABSp2tGO18EQwKQKn2y2esuECQAqdE3k71vg0ICkApDsjjoOQAkANIMzWCQAOPToyA2oSbfoDM4RAAxCFl5BP0oBEoiwE3ojLEFFqsBCAnX5Mo%2BY0MEMATuqiJayQIRQBdildPRa3aIAKqQuIYUvWiFDED6xklyd20gRb5Ih93Hfzo%2BNyMjZ4WCAAAAAElFTkSuQmCC%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image/png%22%7D%2C%7B%22src%22%3A%22data%3Aimage/png%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAb8ElEQVR4nO3dTbNlVXkH8N1dPfeFTDQV8AXEikCFzIMvH8JRaGfRQrT8AorgNzBIaWZCRvkQUck8WtBaIpCCDMwkVPQTdAbXA/fePvec/bL2WutZz%2B9XdUbQt/fZZ%2B/1/%2B9n73P71kSX/urxz9xvvQ0AW/3vW%2B/dar0NHOeDaeihLzwi5IHUPvjD%2B3KoETu%2BAkEPMJ9SUIedvAOBD1COQrAPO7UQoQ9Qh0JQhp24ksAHaE8ZWM%2BOW0DoA/RLGVjGzppB8APEogycZwfdQOgDjEEZOM5OuUbwA4xJEbjKzvgLwQ%2BQgyJwIfVOEPoAeWUvAinfvOAH4CBrEUj3poU/AMdkKwJp3qzgB2COLEVg%2BDcp%2BAFYY/QiMOybE/wAbDVyCRjyjQl/AEoasQgM9YYEPwB7GqkI3G69AaUIfwD2NlLWhG8yI30YAMQRfRoQegIg/AFoJXoGhS0A0Xc8APFFzqJw44vIOxuAcUW7JRBqAiD8AehVtIwKUwCi7VgA8omUVd2PKyLtTACYphi3A7reQOEPQGQ9F4FubwEIfwCi6znLuiwAPe8wAFii10zrrgD0uqMAYK0es62rAtDjDgKAEnrLuG4KQG87BgBK6ynruigAPe0QANhTL5nXvAD0siMAoJYesq9pAehhBwBAC60zsFkBaP3GAaC1llnYpAAIfwC40CoTqxcA4Q8AV7XIxqoFQPgDwHG1M7JaARD%2BANCP5l8DBAAu1LxYrlIAXP0DwDy1MnP3AiD8AWCZGtm5awEQ/gCwzt4Z6hkAAEhotwLg6h8AttkzS3cpAMIfAMrYK1OLFwDhDwBl7ZGtngEAgISKFgBX/wCwj9IZW6wACH8A2FfJrHULAAASulXih7j6hxj%2B8a0XZv1///r4iztvCbDFB394f3N%2Bb54ACH8AqKtE9roFAAAJbSoArv4BoI2tGWwCAAAJrS4Arv4BoK0tWWwCAAAJrSoArv4BoA9rM3lxARD%2BABCfWwAAENyai/NFBcDVPwCMwQQAAAaw9CL9zqKf7vofcnCuw/BmTwAeesz4HwB6tiSr3QIAgIRmFQBX/wAQw9zMNgEAgITOFgBX/wAQy5zsXvYtAKBrX3ruH3b9Ob995T%2BK/HygPQUAgigV7ntvg5IAMZwsAMb/UFcPIb/VqfegHEA9Dz32yP0P3n7/1k3//cwEQP7DXr703DOtN6G6Y%2BXgt6%2B83mBLgBsLwEOPPSz9oaCMgT/H9f2iEEA5Dz328P0P3v7vo1MAzwDATgT%2BOgoB1KEAQEFCv7zL%2B1QZgHKOFgDjf5hP6NejDMByN90GMAGAFYR%2Be8oAbKMAwEwRQv9cED79va9t%2Bjm97gNlAJZTAOCEngKvh2Cbsw2t95kyAPM8UADc/4e2IRY9tHqaHhz%2Bzuj7FLY69hyACQD8RYuAyhRMx95rrX1uKgAPUgBIr2bwC5%2Brru%2BPGp%2BFqQBcuFIAjP/JpEbYCJllahYCRYBsrt8GMAEgnb2DX6CUc3lf7vW5KQJkpQCQxp7BLzz2t3cZUATIRgFgeHsFv6BoZ88yoAiQxYcFwP1/RrNH8AuF/uxVBhQBRnT5OQATAIYj%2BPM6fE6KAJynADCM0sFvwY9rj6mAIsBobrfeACihZPj/9pXXLfIDKf15tv5Vx1CKCQChlQ5%2BxlXy9oBpACNQAAhJ8LOWIgAXbk%2BTbwAQS6nwN%2BrPreTn77YAkRwy3wSAMEoGPxyUmgiYBhCNhwAJoUT4u%2BLnlFLHh2kAUZgA0LVSwQ9zlZgImAYQgQkA3doa/q742aLE8WMaQM8UALpUIvyhBCWAUbkFQFcEPz3aelvALQF6dNtXAOnFlvA37qeGrceZaQC9eOixh%2B/fkf704IkNC%2BM9wV%2BcdeG0e6%2B8vvqY/dJzzzhm6YJbADQl%2BInqcPytOYYPf8YxTEseAqQZ4c8IthyLW84B2EoBoIm1C9%2B9V14X/nRny3GpBNCKAkB1W8IfeqYEEIkCQDVPPPeM8Gd4W0qAIkBNCgBVGPmTiVsCRKAAsDtX/WSlBNAzBYBdCX%2ByUwLolQLAbtYsYEb%2BjGjtca0EsCcFgF2sDX8YmRJATxQAihP%2BcDMlgF4oABQl/OE8JYAeKAAUI/xhPiWA1hQAihD%2BsJwSQEu3PvnYw/7lTzZZuiAJfniQ84jaTADYxKIFZSw9N0wC2EoBYDXhD2UpAdSkALCK8Id9KAHU4hkAFhP%2B/Xv2Dz8s%2BvNe%2B0LZn8d5zjP2pgCwiEWpH6VDfi3lYD/ON/akADCbxaidXsJ%2BLqWgHOcde7nTegMYk0VovWhhf8yx96AUrHPvldfd52cXJgDMsmQBEv7LjRD6SygDyzkHKc0EgLNcfewjW%2Bhfdvm9KwPlPfHcM0oAZ5kAcJL7j2VlDv05lIHTnI%2BUdOuTjyoAHPfEtxcuNj%2Bx2Nzk2bd/2HoTQnntsR%2B23oRuOS8pxS0AirDIPEjor3d53ykDV937yeuLSwAcYwLAUUsWGOF/VQ/BXzo0R3xP0TlH2UoB4AEWlnVqh2QvgZj1fffAucoWCgBXWFCWqxGA0ULPPqnHOctangGAlfYOucgBd3nb99pPh58beT9BSyYAfMiVxDx7BVqWILP/ynPusoYCwDRNFpA59giuzKE1TfZpSc5hllIAsHDMUDqosobUTezfMpzLLOEZADihZDBlDaU5Sj8z4PkAOM8EIDlXDDcrFf5CaB37fx3nNHMpAIlZKI4TPH3xeSzn3GYOBSCxuYtEpgWiRNhkCpqafDbLOL85RwFIyhXCg7YGTKZwacnnNI9znHMUgIQsDFcJlJh8buc51zlFAUjIaPAjW0IkQ4BE4DM8zfnOTW633gDq8s%2BIfkRwjGHLZ9HDv3LYC2tDPiYAybgauLB24Rf8ffO5Hue855hbn3z0bxSAJJ749pdn/X/3fvKrnbeknWfffnH1n33tsRcKbgl78Rkf5/znOgUgibkn/zSNuwCsDYaRQ2FkPu%2BrrAFc5xkArhj1xBcG%2Baz97LZMEHo26rnNegpAAkua/4iEf15KwDrZ14ws3AJIIPO9vzULueAfk2PhQub1gKtMAAaX%2BWS34HPZms92xEnA3HPdFGB8CgBDEv4cowTARxSAgWW9%2Bhf%2BnKIEmAJwQQFgKMKfOZQA8BDgsDJe/S9doAU/05T7uMm4TvAREwCGkHkRZ5ulx4JJAKNQAAak1Z8m/Lku6zHhWYDcFADCW3JFlnWh57wlx4YpACNQAAaT7epf%2BFNSxhJgCpCXAkBYoyzAxOUYJDIFYCCZrv499MdeMj4UaAqQkwLA8IQ/SzlmyEABGISr/%2BMs5KyV7XkAU4B8FABCEf7UlK0EkIsCkEj0q3/hTwuZSkD0NYJlFIABGMkBNVlzxqAAJBG92bv6pyVTAEakAASXoYkLf3qQqQTMkWHtGZ0CwDCEP3tzjDESBSCByCO9DFdSjCnysRt5zWA%2BBSCw0UdwRv/0yK2Aj4y%2BBo1OARhchiYv/KktwzGXYe3ITgGgS6NfOZGHY5leKQBBGb1dyHAlRp8cexesRXEpAAOLOsKbe8VkAaa1ucdg1ClA1DWEeRQAAEhIAQho5JGbq3%2BiGX0KMMfIa9LIFIBBGd0BJVhLxqUA0A1X/0RlCkBECkAwRm1Aj6xN8SgAA4o4snP1T3QjTwEirimcpwAAQEIKQCCjjthc/TOKkacAc4y6Ro1KARiMUR2wB2vLeBQAQnD1TxSOVaJQAGhq1FEonOPYpzUFIIjM99ZcURFN5mM281oVjQIwkGj36FwBkV20cyDaGsNpCgAAJKQA0LXMo1Ric%2BzSOwUggBHvqUUbfcJeRjwXRlyzRnR7uj9NXp2/Zrj38q/ab2fh9/Taoy%2B0304vrw2v1x59YZqlg22d%2B7r38sznADrYVq/TLxMAAEhIAaC6Z98Zb%2BQJWzgnaEEBoEuzR6fQOccyvVIAOvfE819uvQkAi1m7%2BqcADGD2QzkdMOqE4yKdG5HWHG6mAABAQgoA3XHPlNE4pumRAgAACd1pvQFAHXPvMbtahRwUAKqZE0DCp6w1D5Zd/jM%2Bj3Jee/SFs5/Hs%2B%2B8aJ9TjQLQsTlfo/E0LteVfJpcGeAm917%2B1dk16onnv2yN6tid%2B623gE1G%2B/xGez%2B13d3xq2TPvvPi9KoSsLvRzoHR3s9ITABgAHsG/7G/RxGA%2BHwLAIKrFf6t/06gLAWAKuYEhqvK5VoGsRKw3Jxj3H6lFgUAguohKHrYBmAdBQAC6il4e9oWYD4FAILpMXB73CbgNAUAAuk5aHveNuBBCkCnnpzxS4De9As2UokQsBG2kXLmrEFz1jLaUAAAICEFgN35CuB2ka6sI21rC74KSC8UAABISAGAzkW8Goy4zZCNAgAACSkAAJDQHf9YY2QjfXYjvRcu%2BEy3GWn/jfRexuGfAy7o7jsvVf37nv7e16r%2BfXO9%2BugPWm/CMGofUyXdfeclx0JBkY%2BFkmuVY6octwAAICEFAAASUgAAICEFAAASUgAAICEFAAASUgAAICEFAAASUgCgY5F/6UnkbYcM/CbAgkoueE8%2B/5Wz/8%2BbL/%2By2N8H9K3XQmWtissEAAASUgAAICEFADrX6%2Bj3lIjbDNkoAOxuThhE/pfOYIk5x7oCRQ0KAAQQKRAibStkpgB0as5Ts3OevgXYi28AxKYAQBARrqwjbCNwQQGAQHoO2J63DXiQAgDB9Bi0PW4TcJoCAAH1FLg9bQswnwJAFb4KWF4PwdvDNkTiK4D0RAGAwFqGhaCC2BQACK5FEAt/iM%2B/BggDOATy3rdRBD%2BMwwSgY34ZEEvtGdDCn8v8EqD4TACo5tVHf3D2CvXuOy8Jmo0u77%2BtEwGfRTkeAKQ3CgAMbE0ZEEKQgwIASQh24DLPANAdvw%2BA0Tim6ZECAAAJKQADiPRNAGNoOC7SuRFpzeFmCkDnfI0GiMja1T8FgC65Z8ooHMv0SgGgukijTqjBOUELCgAAJHR7uj9NXp2/Znjy%2Ba%2B0387C7%2BnuOy%2B1304vrw2v2eP/DrZ17mv2A4AdbKvX6ZcJQABv/vMvW29Cca9%2B3sgTpmnMc2HENWtECgBdu/uuB6iIybFL7xQAAEhIARjIk9/5SutNWGTE0ScsEe0ciLbGcJoCEETme2pGqUST%2BZjNvFZFowDQVLQrICjFsU9rCgAhZL6iIhbHKlEoAINxjw7Yg7VlPApAIKPeW5s7CnVlRe/mHqOjjv9HXaNGpQAAQEIKwIAijupMAYhu5Kv/iGsK5ykAwRixAT2yNsWjANANUwCiGvnqn3EpAIMysgNKsJaMSwEIaORRmykA0bj6H3tNGpkCAAAJKQADizq6MwUgitGv/qOuIcyjAARl5HZBCaAVx94Fa1FcCgBdinrFBNc5lumVAjC4DCM8V2LUluGYy7B2ZKcABDb66G3JlVOGBZk%2BLDnWRr/6H30NGp0CkEDkJj/6Asq4Ih%2B7kdcM5lMAGIYpAHtzjDESBSC4DCM4twLogdH/VRnWntEpAElEH%2BkpAbSUKfyjrxXMpwAMQBMHarLmjEEBSCR6szcFoAVX/4xKASAUJYCaMoU/%2BSgAg5g7khuh4SsB1JAt/OeuDcb/41AAGJ4SwFKOGTJQAAZiCnAzCzpzLT1WXP0TlQJAWCMsvMTmGCQyBWAwmaYA0%2BR5AMrKdt9/mlz9Z6YAEJ4SQAkZw5/cFIABZZsCLKUEcF3WY8LVf263p%2Bn%2B5DXia67W21nm9ernv7/gPR8W/Pbb7dX%2Btfyhv%2B833%2BZyr7lab6fXHq9bn/jcXy85Cgjkye98ddb/9%2BY//2LnLann7rs/WvxnlpYHxpD9WMm4PnCVWwAMZc0CvSYIiC17%2BMM0KQBDm9vc514JRKEEcIrwd/XPBQWAISkBHCP84SMKwOCyTgGmSQngKuF/wdU/BwoAH1ICLtx990eKwEDWfp6Zw58cFIAEsjf5tQu5EhDf2s9wxPBfIvuakYUCwBWjXiEoAfkI/6tGPbdZTwFIQqPfVgIUgTi2fF6jhv8S1oo8/CKgZDwAdEFAjMnnepzznmNMADhq9HGhacBYXPXfbPRzmfUUgGQ0/I9sWfiVgH5s%2BSxGD/8lrA35KADcKMOVw9YSoAi0s3X/Zwj/DOcw63kGIKklC0OWK4OtYZ4hUHrgc5rHOc45tz6uAKT11MwF4o1Ei8M3ClzR/zxJwNTms1nG%2Bc05bgFw1tyFZAQlAuIb7/6oSFhxodT%2BFP5wlQlAcksWimxXCqVCPFPwlGT/r%2BOcZi4FAAvGCSWv5LMF0Vr2%2BXrOZZa403oDoGeHACkRSpd/RrZgOqf0LRP7F84zAWCaJlcOc%2BxxXz97UNmn5TiHWUoB4EMWkHn2esAvS3DZf%2BU5d1lDAeAKC8l8ez/pP0qg2U/7cs6ylmcAYKWSzwccE/mZgRpfg4y2T6A3JgA8wBXFOrW/%2B99LAGZ93z1wrrKFAsBRFpb1evglQKVDcsT3FJ1zlK0UAG5kgdmmh9AcgeB/kHOTEjwDQBFPfeerFpprLgeXMrCM0L%2BZX/NLKbc%2B/lkTAG721HeXLTZv/FgJOOUb/6UInPLzzwn%2BU5yPlKQAcJZFZx/KwAWhP4/zkNLcAuCsN378i8WLD%2BddDr5sZUDo70v4M4cJALMtKQEWoPVGLQNCfz3nHnswAWAXT333qxailY4FZbRSIOzLMX1jLyYALOI%2BZD96KQXCfj/ON/akALCYRal/pcuBkK/PecbeFABWsTjBfpxf1HC79QYQ09IFx31MmEf4U4sCwGpKAJQl/KlJAWATJQDKEP7U5hkAilgT7Baw%2BuY%2BHOihv3qcO7RiAkARaxYk0wCyE/60pABQjBIA8wl/WlMAKEoJgPOEPz1QAChOCYCbCX964SFAdmOh68/vf/p3s/6/L37rN7tuR1bOCXpiAsBu1k4CTAMYzdrjWvizJwWAXa1dwJSAtuZOCjhv7bEs/NmbWwBUYRHsw9pgd0tgHcc9PVMAqGbLVb0FsYytV/aKwDyOdSJQAKjOVVE7JUf7ysBxjm%2BiUABowiLZxl739pWBC45rIlEAaMaYtL4aD/dlLAOOZSJSAGjKwllX7af7M5QBxzBRKQB0wSJaR8uv941WBhyzRKcA0A0L6v56%2BX5/9DLgWGUECgBd2foLgCyup/VSAC6LVAYcn4xEAaBLFtp99FgADnouAo5HRqQA0C2Lbnk9F4DLeioDjkNGpQDQtRL/JoAF%2BCNRCsBlrcqAY4/RKQCEYDEuI2IBuKxGGXCskYUCQBil/oXAzItz9AJwWeky4PgiGwWAcCzU641UAC7bUgYcT2SlABBSqUV7mnIt3KMWgMvmlgHHENkpAIRmEV8mQwG47FgZcMzABQWAIVjU58lWAA6%2B%2BK3fOEbgGgWAYZRc4KdpzEU%2BawG47Ou/%2B8SmPz/icUFOCgDDKV0EpmmcRV8BuGpJGRjlGIADBYBhKQIPUgBudlMZiP6Zw00UAIa3RxGYppjBoABcdWoCEPHzhSUUANLYqwhMU5ywUADOj/2jfJawlQJAOnsWgWnqO0AyFwDBD1cpAKS1dxGYpv5CJVsBmPOQX2%2BfEdSiAJBejSJw0DpsMhSAuU/2t/4soLVbH//spxUAmKbpqe9%2Brfrf%2BcaP/73q3/f7nz5d9e%2BrZdnX%2Beruc%2BiVAgBHtCgDB3sG1GgFYP7VvtCH6xQAOKFlEbiuRIiNUABc7UMZCgDM1FMZuMm5wItaAIQ%2BlKcAwAoRysAx//a3/9d6E2YT%2BrAvBQA2ilQGIhQA9/WhDgUACuq9DPRaAIQ%2B1KcAwE56LAM9FQChD20pAFBJD4WgdQGY95v5BD7UoABAIy0KQasCcPpf3RP40IICAB3ZuxTULADHQl/YQz8UAAiiRDnYuwB8/XefEPIQhAIAAzlXEvYoAF/81q%2BL/0xgfwoAJFLyNwEKfojtTusNAOIQ%2BjAOBQA4SejDmBQA4AFCH8Z3u/UGAAD1KQAAkNCdyXcAgOusCzA8EwAASEgBAICEFAAASEgBAICEFAAASEgBAICEFAAASEgBAICEFAAASEgBAICEFAAASEgBAICEFAAASEgBAICEFAAASEgBAICEFAAASEgBAICEFAAASEgBAICEFAAASEgBAICEFAAASOj2n977463WGwEA1POn9/546840TdP91lsCdMWaAONzCwAAElIAACAhBQAAElIAACAhBQAAElIAACCh29M0TX/2uwAAIIVD5psAAEBCCgAAJKQAAEBCCgAAJPRhAfAgIACM7XLWmwAAQEIKAAAkpAAAQEJXCoDnAABgTNcz3gQAABJSAAAgIQUAABI6es//Y5/59P3aGwKU99bPnt705x//5q8LbQnQ0rFn/BQAGMTWsJ9LKYB4FAAYSK3AP0chgP7NLgDTpARAr3oJ/usUAejTTV/xVwAgiF6D/zpFAPqiAEBQUYL/OkUA%2BnBTAbjxa4B%2BKyC0FzX8pyn2tsMoTmW53wMAnRohQEd4DzAqBQAAEjo75v/YZz7lWQCo7K2f/X3rTSjq8W/%2BZ%2BtNgHT%2B/N7/nMx4EwAASEgBAIDBnLv6n6YZBWDODwHKGmlkPtJ7gZGYAABAQrMKgCkA1DfClfMI7wGimZvZJgDQscgBGnnbIYNFV/a%2BEgjtRPlqoOCHdpZM7BUACKbXIiD4ob3dCsA0KQHQi16KgOCHPix9Xm95AXhEAYAevfUvdQrB4/8k8KFHf35/5wIwTUoARLG1FAh7iGFp%2BE%2BTAgAA4a0pAKu%2BBrjmLwIAylubyX4PAAAktLoAmAIAQFtbstgEAAAS2lQATAEAoI2tGbx5AqAEAEBdJbLXLQAASKhIATAFAIA6SmWuCQAABFHygrtYATAFAIA4ik4AlAAA2EfpjHULAAA6t8cFdvECYAoAAP3bZQKgBABAGXtl6m63AJQAANhmzyz1DAAAdGjvC%2BldC4ApAAD0afcJgBIAAMvUyM4qtwCUAACYp1ZmVnsGQAkAgNNqZqWHAAGgA7UvlKsWAFMAAOhD9QmAEgAAV7XIxia3AJQAALjQKhObPQOgBACQXcssbPoQoBIAQFatM7D5twBa7wAAqK2H7GteAKapjx0BADX0knldFIBp6meHAMBeesq6bgrANPW1YwCgpN4yrqsCME397SAA2KrHbOuuAExTnzsKANboNdO63KiDjz3yqfuttwEA1ug1%2BA%2B63rgDRQCASHoP/2nq9BbAdRF2JABMU5zMClEApinODgUgr0hZFWZDD9wOAKA3kYL/INwGHygCAPQgYvhPU6BbANdF3eEAjCNyFoXd8AOTAABqixz8B%2BHfwIEiAEANI4T/NA1UAKZJCQBgP6ME/8FQb%2BZAEQCgpNHCf5oGLQDTpAQAsN2IwX8w7Bs7UAQAWGPk8J%2BmBAXgQBEAYI7Rg/8gxZu8TBEA4JgswX%2BQ6s1epggAME35gv8g5Zu%2BTBEAyClr8B%2BkfvOXKQIAOWQP/gM74RpFAGBMgv8qO%2BMGigBAfEL/ZnbMDMoAQCyC/zw7aAFFAKBfQn8ZO2slZQCgPaG/nh1XiEIAUIfQL8NO3IEyAFCOwN%2BHnVqBQgAwn8Cvw05uSDEAshP27djxnVIOgBEI%2BH79P9aT2OLDvDsUAAAAAElFTkSuQmCC%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image/png%22%7D%5D%7D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E1A15;
+    --panel:#152420;
+    --panel2:#1B2E28;
+    --line:#28453B;
+    --lcd:#6FFF9E;
+    --lcd-dim:#3E8F5C;
+    --flag:#E4572E;
+    --bone:#EAF2EA;
+    --bone-dim:#8FA89C;
+    --amber:#E8B94B;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 10% -10%, #1c3327 0%, transparent 45%),
+      radial-gradient(circle at 100% 0%, #21201a 0%, transparent 35%),
+      var(--bg);
+    color:var(--bone);
+    font-family:'Inter', sans-serif;
+    min-height:100vh;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 0 60px;}
+
+  /* ---- header / readout ---- */
+  header{
+    padding:26px 24px 22px;
+    border-bottom:2px solid var(--line);
+    background:linear-gradient(180deg, #142720 0%, #0f1f19 100%);
+  }
+  .eyebrow{
+    font-family:'Share Tech Mono', monospace;
+    letter-spacing:.25em; font-size:11px; color:var(--lcd);
+    text-transform:uppercase; margin-bottom:6px;
+  }
+  h1{
+    font-family:'Barlow Condensed', sans-serif;
+    font-weight:700; font-size:clamp(30px,5.5vw,46px);
+    line-height:1; margin:0 0 8px; text-transform:uppercase; letter-spacing:.3px;
+  }
+  h1 span{color:var(--lcd);}
+  .sub{color:var(--bone-dim); font-size:14.5px; max-width:640px; line-height:1.5;}
+
+  nav.tabs{
+    display:flex; gap:2px; margin:22px 24px 0; border-bottom:2px solid var(--line);
+    overflow-x:auto;
+  }
+  nav.tabs button{
+    font-family:'Barlow Condensed', sans-serif; font-weight:600; font-size:15px;
+    letter-spacing:.04em; text-transform:uppercase; background:none; border:none;
+    color:var(--bone-dim); padding:11px 18px; cursor:pointer; white-space:nowrap;
+    border-bottom:3px solid transparent; margin-bottom:-2px;
+  }
+  nav.tabs button.active{ color:var(--lcd); border-bottom-color:var(--lcd); }
+  section.tabpanel{ padding:26px 24px 0; display:none; }
+  section.tabpanel.active{ display:block; }
+
+  /* ---- shot planner ---- */
+  .planner-grid{ display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start; }
+  @media (max-width:800px){ .planner-grid{ grid-template-columns:1fr; } }
+
+  .card{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px 20px; }
+  .card h2{
+    font-family:'Barlow Condensed',sans-serif; font-weight:600; text-transform:uppercase;
+    font-size:15px; letter-spacing:.06em; color:var(--bone-dim); margin:0 0 14px;
+  }
+  .field{ margin-bottom:14px; }
+  .field label{
+    display:block; font-family:'Share Tech Mono',monospace; font-size:11px;
+    color:var(--bone-dim); text-transform:uppercase; letter-spacing:.06em; margin-bottom:5px;
+  }
+  .field input[type=number]{
+    width:100%; background:var(--bg); border:1px solid var(--line); border-radius:7px;
+    padding:10px 12px; color:var(--bone); font-family:'Share Tech Mono',monospace;
+    font-size:16px;
+  }
+  .field input[type=number]:focus{ outline:none; border-color:var(--lcd); }
+  .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+  /* wind compass */
+  .compass-wrap{ display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .compass{ position:relative; width:150px; height:150px; border-radius:50%;
+    border:1px solid var(--line); background:radial-gradient(circle, #10201a 0%, #0c1712 100%); flex-shrink:0; }
+  .compass::after{
+    content:'TARGET'; position:absolute; top:-18px; left:50%; transform:translateX(-50%);
+    font-family:'Share Tech Mono',monospace; font-size:9px; color:var(--bone-dim); letter-spacing:.1em;
+  }
+  .compass .arrow{
+    position:absolute; left:50%; top:50%; width:2px; height:58px; background:var(--line);
+    transform-origin:top center; transform:translate(-50%,0);
+  }
+  .wpoint{
+    position:absolute; width:30px; height:30px; border-radius:50%; border:1px solid var(--line);
+    background:var(--panel2); color:var(--bone-dim); font-size:9px; font-family:'Share Tech Mono',monospace;
+    display:flex; align-items:center; justify-content:center; cursor:pointer; text-align:center; line-height:1.1;
+  }
+  .wpoint:hover{ border-color:var(--lcd); color:var(--bone); }
+  .wpoint.active{ background:var(--lcd); color:#062012; border-color:var(--lcd); font-weight:700; }
+  .compass-note{ font-family:'Share Tech Mono',monospace; font-size:11.5px; color:var(--bone-dim); max-width:220px; line-height:1.5; }
+  .compass-note b{ color:var(--lcd); }
+
+  /* readout */
+  .readout{
+    background:#081310; border:1px solid var(--lcd-dim); border-radius:12px; padding:22px 24px;
+    position:relative; overflow:hidden;
+  }
+  .readout::before{
+    content:''; position:absolute; inset:0;
+    background:repeating-linear-gradient(0deg, rgba(111,255,158,0.025) 0px, rgba(111,255,158,0.025) 1px, transparent 1px, transparent 3px);
+    pointer-events:none;
+  }
+  .readout .lbl{ font-family:'Share Tech Mono',monospace; font-size:11px; color:var(--lcd-dim); letter-spacing:.2em; text-transform:uppercase; margin-bottom:6px;}
+  .readout .big{
+    font-family:'Share Tech Mono',monospace; font-size:clamp(48px,9vw,74px); color:var(--lcd);
+    line-height:1; text-shadow:0 0 18px rgba(111,255,158,0.35);
+  }
+  .readout .big span{ font-size:22px; color:var(--lcd-dim); margin-left:6px;}
+  .readout .club{
+    margin-top:14px; display:inline-flex; align-items:center; gap:8px;
+    background:rgba(111,255,158,0.1); border:1px solid var(--lcd-dim); border-radius:20px;
+    padding:7px 16px; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:17px;
+    text-transform:uppercase; color:var(--lcd);
+  }
+  .breakdown{ margin-top:16px; font-family:'Share Tech Mono',monospace; font-size:12px; color:var(--bone-dim); line-height:1.9;}
+  .breakdown b{ color:var(--bone); }
+  .tips{ margin-top:16px; }
+  .tips li{ font-size:13.5px; color:var(--bone); margin-bottom:8px; line-height:1.5; padding-left:14px; position:relative;}
+  .tips li::before{ content:'—'; position:absolute; left:0; color:var(--amber); }
+
+  .shot-type{
+    margin-top:10px; padding:10px 14px; border-left:3px solid var(--amber);
+    background:rgba(232,185,75,0.07); border-radius:0 8px 8px 0;
+  }
+  .shot-type .stname{ font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:15px; color:var(--amber); text-transform:uppercase; letter-spacing:.03em;}
+  .shot-type .stdesc{ font-size:12.5px; color:var(--bone); line-height:1.5; margin-top:4px;}
+
+  .glossary{ margin-top:20px; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:6px 20px; }
+  .glossary summary{
+    cursor:pointer; padding:12px 0; font-family:'Barlow Condensed',sans-serif; font-weight:600;
+    text-transform:uppercase; letter-spacing:.04em; font-size:14px; color:var(--bone-dim); list-style:none;
+  }
+  .glossary summary::-webkit-details-marker{ display:none; }
+  .glossary summary::before{ content:'▸ '; color:var(--lcd); }
+  .glossary[open] summary::before{ content:'▾ '; }
+  .glossary-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; padding:4px 0 18px; }
+  @media (max-width:700px){ .glossary-grid{ grid-template-columns:1fr; } }
+  .gloss-item{ border-top:1px solid var(--line); padding-top:10px; }
+  .gloss-item .gname{ font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:14.5px; color:var(--lcd); text-transform:uppercase;}
+  .gloss-item .gdesc{ font-size:12.5px; color:var(--bone-dim); line-height:1.5; margin-top:3px;}
+
+  /* ---- my bag ---- */
+  .bag-table{ width:100%; border-collapse:collapse; }
+  .bag-table th{ text-align:left; font-family:'Share Tech Mono',monospace; font-size:10.5px; color:var(--bone-dim);
+    text-transform:uppercase; letter-spacing:.05em; padding:6px 8px; border-bottom:1px solid var(--line);}
+  .bag-table td{ padding:7px 8px; border-bottom:1px solid rgba(255,255,255,0.04); }
+  .bag-table td.cname{ font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:15px; }
+  .bag-table input{
+    width:80px; background:var(--bg); border:1px solid var(--line); border-radius:6px;
+    padding:6px 9px; color:var(--lcd); font-family:'Share Tech Mono',monospace; font-size:13.5px;
+  }
+  .bag-table input:focus{ outline:none; border-color:var(--lcd); }
+  .bag-table .rm-btn{
+    background:none; border:1px solid var(--line); color:var(--bone-dim); border-radius:6px;
+    width:26px; height:26px; cursor:pointer; font-size:13px; line-height:1;
+  }
+  .bag-table .rm-btn:hover{ border-color:var(--flag); color:var(--flag); }
+  .add-club-row{ display:flex; gap:10px; flex-wrap:wrap; }
+  .add-club-row input[type=text]{
+    flex:1; min-width:160px; background:var(--bg); border:1px solid var(--line); border-radius:7px;
+    padding:9px 12px; color:var(--bone); font-family:'Inter',sans-serif; font-size:13.5px;
+  }
+  .add-club-row input[type=number]{
+    width:100px; background:var(--bg); border:1px solid var(--line); border-radius:7px;
+    padding:9px 12px; color:var(--lcd); font-family:'Share Tech Mono',monospace; font-size:13.5px;
+  }
+  .add-club-row input:focus{ outline:none; border-color:var(--lcd); }
+  .bag-actions{ margin-top:14px; display:flex; gap:10px; }
+  .btn{
+    font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:14px; text-transform:uppercase;
+    letter-spacing:.04em; background:var(--panel2); border:1px solid var(--line); color:var(--bone);
+    border-radius:7px; padding:9px 16px; cursor:pointer;
+  }
+  .btn:hover{ border-color:var(--lcd); color:var(--lcd); }
+  .btn.primary{ background:var(--lcd); color:#062012; border-color:var(--lcd); }
+  .btn.primary:hover{ opacity:.9; color:#062012;}
+  .btn.danger:hover{ border-color:var(--flag); color:var(--flag); }
+
+  /* ---- course strategy ---- */
+  .course-toolbar{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:20px;}
+  select{
+    background:var(--panel); border:1px solid var(--line); color:var(--bone); border-radius:7px;
+    padding:9px 12px; font-family:'Inter',sans-serif; font-size:13.5px;
+  }
+  .course-meta{ font-family:'Share Tech Mono',monospace; font-size:12px; color:var(--bone-dim);}
+
+  .hole-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
+  .hole-card{ background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .hole-card .hh{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;}
+  .hole-card .hnum{ font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:20px; }
+  .hole-card .hmeta{ font-family:'Share Tech Mono',monospace; font-size:12px; color:var(--lcd);}
+  .hole-card .htags{ display:flex; flex-wrap:wrap; gap:5px; margin:6px 0 10px;}
+  .htag{ font-family:'Share Tech Mono',monospace; font-size:9.5px; text-transform:uppercase; letter-spacing:.04em;
+    background:rgba(228,87,46,0.12); color:var(--flag); border-radius:4px; padding:2px 6px;}
+  .hole-card p{ font-size:13px; line-height:1.55; color:var(--bone); margin:4px 0;}
+  .hole-card .club-line{ font-family:'Share Tech Mono',monospace; font-size:12px; color:var(--amber); margin-top:8px;}
+
+  .builder{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:22px;}
+  .builder h2{ font-family:'Barlow Condensed',sans-serif; font-weight:600; text-transform:uppercase; font-size:15px; color:var(--bone-dim); margin:0 0 14px;}
+  .builder .frow{ display:grid; grid-template-columns:70px 90px 1fr; gap:10px; margin-bottom:12px;}
+  @media (max-width:600px){ .builder .frow{ grid-template-columns:1fr 1fr; } }
+  .builder input, .builder select{ width:100%; }
+  .checks{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;}
+  .chk{
+    font-family:'Share Tech Mono',monospace; font-size:11px; text-transform:uppercase;
+    background:var(--panel2); border:1px solid var(--line); color:var(--bone-dim); border-radius:16px;
+    padding:6px 12px; cursor:pointer; user-select:none;
+  }
+  .chk.active{ background:var(--flag); border-color:var(--flag); color:#fff; }
+
+  .empty{ color:var(--bone-dim); font-family:'Share Tech Mono',monospace; font-size:13px; padding:40px 10px; text-align:center; border:1px dashed var(--line); border-radius:10px;}
+
+  /* ---- score tracker ---- */
+  .hole-score-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(58px,1fr)); gap:8px; margin:10px 0 12px;}
+  .hs-cell{ text-align:center; }
+  .hs-num{ font-family:'Share Tech Mono',monospace; font-size:10px; color:var(--bone-dim); margin-bottom:4px;}
+  .hs-num span{ display:block; color:var(--lcd-dim); }
+  .hs-input{
+    width:100%; background:var(--bg); border:1px solid var(--line); border-radius:6px;
+    padding:7px 0; color:var(--bone); font-family:'Share Tech Mono',monospace; font-size:14px; text-align:center;
+  }
+  .hs-input:focus{ outline:none; border-color:var(--lcd); }
+  .hs-total{ font-family:'Share Tech Mono',monospace; font-size:13px; color:var(--bone-dim); }
+  .hs-total b{ color:var(--lcd); font-size:16px; }
+
+  .hcap-big{ font-family:'Share Tech Mono',monospace; font-size:54px; color:var(--lcd); line-height:1; text-shadow:0 0 18px rgba(111,255,158,0.3);}
+  .hcap-note{ font-family:'Share Tech Mono',monospace; font-size:11.5px; color:var(--bone-dim); margin-top:10px; line-height:1.6; max-width:520px;}
+
+  .round-table{ width:100%; border-collapse:collapse; font-family:'Share Tech Mono',monospace; font-size:12px;}
+  .round-table th{ text-align:left; color:var(--bone-dim); font-size:10.5px; text-transform:uppercase; letter-spacing:.04em; padding:6px 8px; border-bottom:1px solid var(--line);}
+  .round-table td{ padding:7px 8px; border-bottom:1px solid rgba(255,255,255,0.04); }
+  .round-table td.rc{ font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:13.5px; color:var(--bone);}
+  .round-table .rm-btn{ background:none; border:1px solid var(--line); color:var(--bone-dim); border-radius:6px; width:24px; height:24px; cursor:pointer; font-size:12px;}
+  .round-table .rm-btn:hover{ border-color:var(--flag); color:var(--flag); }
+
+  /* ---- scorecard scan ---- */
+  .scan-card{ background:var(--panel); border:1px solid var(--lcd-dim); border-radius:12px; padding:18px 20px; margin-bottom:22px;}
+  .scan-card h2{ font-family:'Barlow Condensed',sans-serif; font-weight:600; text-transform:uppercase; font-size:15px; color:var(--lcd); margin:0 0 8px;}
+  .scan-card p{ color:var(--bone-dim); font-size:13px; line-height:1.5; margin:0 0 14px;}
+  .scan-row{ display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  input[type=file]{
+    font-family:'Share Tech Mono',monospace; font-size:12px; color:var(--bone-dim);
+    background:var(--bg); border:1px solid var(--line); border-radius:7px; padding:9px 10px; max-width:340px;
+  }
+  .scan-status{ margin-top:10px; font-family:'Share Tech Mono',monospace; font-size:12.5px; color:var(--bone-dim); line-height:1.5;}
+  .spin{ display:inline-block; width:11px; height:11px; border:2px solid var(--lcd-dim); border-top-color:var(--lcd);
+    border-radius:50%; animation:spin .7s linear infinite; margin-right:7px; vertical-align:-1px;}
+  @keyframes spin{ to{ transform:rotate(360deg);} }
+
+  .tag-edit-link{ font-family:'Share Tech Mono',monospace; font-size:10.5px; color:var(--lcd-dim); cursor:pointer; text-decoration:underline; margin-top:6px; display:inline-block;}
+  .tag-edit-link:hover{ color:var(--lcd); }
+  .tag-editor{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; padding-top:8px; border-top:1px dashed var(--line);}
+
+  footer{ text-align:center; color:var(--bone-dim); font-family:'Share Tech Mono',monospace; font-size:11px; padding:34px 24px 0; line-height:1.6;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Caddie Console</div>
+    <h1>Plays-Like Yardage &amp; <span>Hole Strategy</span></h1>
+    <div class="sub">Enter a yardage and conditions to get an adjusted "plays-like" distance and club pick from your bag. Then browse hole-by-hole strategy for Pebble Beach or build out any course from a scorecard.</div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tabbtn active" data-tab="planner">Shot Planner</button>
+    <button class="tabbtn" data-tab="bag">My Bag</button>
+    <button class="tabbtn" data-tab="course">Course Strategy</button>
+    <button class="tabbtn" data-tab="score">Score Tracker</button>
+  </nav>
+
+  <section class="tabpanel active" id="tab-planner">
+    <div class="planner-grid">
+      <div>
+        <div class="card">
+          <h2>Shot Inputs</h2>
+          <div class="field">
+            <label>Yardage to target</label>
+            <input type="number" id="inYards" value="150" min="1">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Elevation change (ft, + up / − down)</label>
+              <input type="number" id="inElev" value="0">
+            </div>
+            <div class="field">
+              <label>Wind speed (mph)</label>
+              <input type="number" id="inWind" value="0" min="0">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Temperature (°F)</label>
+              <input type="number" id="inTemp" value="70">
+            </div>
+            <div class="field">
+              <label>Altitude (ft above sea level)</label>
+              <input type="number" id="inAlt" value="0" min="0">
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px;">
+          <h2>Wind Direction</h2>
+          <div class="compass-wrap">
+            <div class="compass" id="compass"></div>
+            <div class="compass-note">Click the point that matches where the wind is <b>coming from</b>, relative to your target line (top = blowing toward the target).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="readout" id="readoutCard">
+        <div class="lbl">Plays Like</div>
+        <div class="big" id="bigYardage">150<span>YDS</span></div>
+        <div class="club" id="clubBadge">7-Iron</div>
+        <div class="shot-type" id="shotTypeBadge"></div>
+        <div class="breakdown" id="breakdown"></div>
+        <ul class="tips" id="tipsList"></ul>
+      </div>
+    </div>
+
+    <details class="glossary">
+      <summary>Shot-type reference — knockdown, punch, flop &amp; more</summary>
+      <div class="glossary-grid" id="glossaryGrid"></div>
+    </details>
+  </section>
+
+  <section class="tabpanel" id="tab-bag">
+    <div class="card">
+      <h2>Club Distances (carry, yards)</h2>
+      <table class="bag-table" id="bagTable"></table>
+      <div class="bag-actions">
+        <button class="btn" id="resetBagBtn">Reset to Tour-Average Defaults</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <h2>Add a Custom Club</h2>
+      <p style="color:var(--bone-dim); font-size:13px; margin:0 0 12px;">Name it whatever you'd call it — "Stinger 2-Iron," "62° Lob," "Rescue," your own gapping name — and give it a carry distance.</p>
+      <div class="add-club-row">
+        <input type="text" id="newClubName" placeholder="Club name">
+        <input type="number" id="newClubDist" placeholder="Yards" min="10" max="350">
+        <button class="btn primary" id="addClubBtn">+ Add Club</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="tabpanel" id="tab-course">
+    <div class="course-toolbar">
+      <select id="courseSelect"></select>
+      <span class="course-meta" id="courseMeta"></span>
+    </div>
+
+    <div class="scan-card">
+      <h2>📷 Scan a Scorecard</h2>
+      <p>Upload one or two photos (front nine / back nine) or a PDF of a scorecard — I'll read the hole-by-hole par and yardage straight into "My Course." If several tee boxes are printed, I'll default to the longest/championship column.</p>
+      <div class="scan-row">
+        <input type="file" id="scorecardFiles" accept="image/*,application/pdf" multiple>
+        <button class="btn primary" id="scanBtn">Scan &amp; Populate</button>
+      </div>
+      <div class="scan-status" id="scanStatus"></div>
+    </div>
+
+    <div class="builder">
+      <h2>Or Add a Hole Manually</h2>
+      <div class="frow">
+        <div class="field"><label>Par</label>
+          <select id="bPar"><option>3</option><option selected>4</option><option>5</option></select>
+        </div>
+        <div class="field"><label>Yardage</label>
+          <input type="number" id="bYards" value="400" min="50">
+        </div>
+        <div class="field"><label>Hole name / note (optional)</label>
+          <input type="text" id="bNote" placeholder="e.g. Dogleg over the creek">
+        </div>
+      </div>
+      <div class="checks" id="hazardChecks"></div>
+      <button class="btn primary" id="addHoleBtn">+ Add Hole to My Course</button>
+      <button class="btn danger" id="clearCourseBtn" style="margin-left:8px;">Clear My Course</button>
+    </div>
+
+    <div id="holesHolder"></div>
+  </section>
+
+  <section class="tabpanel" id="tab-score">
+    <div class="card">
+      <h2>Log a Round</h2>
+      <div class="field-row">
+        <div class="field"><label>Date</label><input type="date" id="rDate"></div>
+        <div class="field"><label>Course</label><input type="text" id="rCourse" placeholder="Course name"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Course Rating</label><input type="number" id="rRating" value="72.0" step="0.1"></div>
+        <div class="field"><label>Slope Rating</label><input type="number" id="rSlope" value="113" step="1" min="55" max="155"></div>
+      </div>
+      <div id="roundScoreEntry"></div>
+      <button class="btn primary" id="saveRoundBtn" style="margin-top:12px;">Save Round</button>
+      <div class="scan-status" id="roundStatus"></div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <h2>Handicap Index</h2>
+      <div id="handicapReadout"></div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <h2>Round History</h2>
+      <div id="roundHistory"></div>
+    </div>
+  </section>
+
+  <footer>Distance adjustments use standard rules of thumb (≈1 yd per 3 ft of elevation, ≈1.1%/mph into the wind, ≈0.6%/mph downwind, ≈2 yds per 10°F below 70°F, ≈1.9% per 1,000 ft of altitude) — treat the number as a planning estimate, not a laser-precise figure. Pebble Beach yardages are from a public championship-tee scorecard; hazard notes are general course knowledge, not live GPS data. Add any other course yourself from its posted scorecard, by scanning a photo, or from GPS. The handicap index is an unofficial estimate using a simplified version of the World Handicap System formula — not a verified GHIN handicap.</footer>
+</div>
+
+<script>
+/* ================= STATE ================= */
+const DEFAULT_BAG = [
+  {club:'Driver', dist:230},
+  {club:'3-Wood', dist:210},
+  {club:'5-Wood', dist:195},
+  {club:'4-Iron', dist:180},
+  {club:'5-Iron', dist:170},
+  {club:'6-Iron', dist:160},
+  {club:'7-Iron', dist:150},
+  {club:'8-Iron', dist:140},
+  {club:'9-Iron', dist:128},
+  {club:'PW', dist:115},
+  {club:'GW', dist:100},
+  {club:'SW', dist:85},
+  {club:'LW', dist:65}
+];
+let BAG = DEFAULT_BAG.map(c=>({...c}));
+let windDirKey = 'into'; // default headwind-free... actually default none
+let windDirActive = null;
+
+const HAZARD_OPTIONS = ['Water Left','Water Right','Out of Bounds','Fairway Bunkers','Greenside Bunkers','Dogleg Left','Dogleg Right','Narrow Fairway','Elevated Green','Uphill','Downhill'];
+let activeHazards = new Set();
+
+const COURSES = {
+  pebble: {
+    name:'Pebble Beach Golf Links (Championship tees)',
+    par:72,
+    holes:[
+      {n:1,par:4,yards:381,hazards:['Fairway Bunkers','Out of Bounds']},
+      {n:2,par:5,yards:516,hazards:['Fairway Bunkers']},
+      {n:3,par:4,yards:404,hazards:['Dogleg Left']},
+      {n:4,par:4,yards:331,hazards:['Water Right','Narrow Fairway']},
+      {n:5,par:3,yards:195,hazards:['Greenside Bunkers']},
+      {n:6,par:5,yards:523,hazards:['Uphill','Water Right']},
+      {n:7,par:3,yards:106,hazards:['Water Right','Water Left']},
+      {n:8,par:4,yards:428,hazards:['Water Right','Elevated Green']},
+      {n:9,par:4,yards:504,hazards:['Water Right','Narrow Fairway']},
+      {n:10,par:4,yards:446,hazards:['Water Right']},
+      {n:11,par:4,yards:390,hazards:['Uphill','Greenside Bunkers']},
+      {n:12,par:3,yards:202,hazards:['Greenside Bunkers']},
+      {n:13,par:4,yards:445,hazards:['Dogleg Right','Fairway Bunkers']},
+      {n:14,par:5,yards:580,hazards:['Uphill','Elevated Green']},
+      {n:15,par:4,yards:397,hazards:['Narrow Fairway']},
+      {n:16,par:4,yards:403,hazards:['Dogleg Right','Fairway Bunkers']},
+      {n:17,par:3,yards:178,hazards:['Water Left','Greenside Bunkers']},
+      {n:18,par:5,yards:543,hazards:['Water Left','Out of Bounds']}
+    ]
+  },
+  custom: { name:'My Course', par:0, holes:[] }
+};
+let selectedCourse = 'pebble';
+
+/* ================= HELPERS ================= */
+function recommendClub(bag, yardage){
+  const sorted = [...bag].sort((a,b)=>a.dist-b.dist);
+  for(const c of sorted){ if(c.dist >= yardage) return c; }
+  return sorted[sorted.length-1];
+}
+function round1(n){ return Math.round(n*10)/10; }
+
+/* ================= SHOT PLANNER ================= */
+const WIND_POINTS = [
+  {key:'helping',      x:0,  y:-58, label:'Helping'},
+  {key:'helpingRight',x:41, y:-41, label:'Help/R'},
+  {key:'crossRight',  x:58, y:0,   label:'Cross →'},
+  {key:'intoRight',   x:41, y:41,  label:'Into/R'},
+  {key:'into',        x:0,  y:58,  label:'Into'},
+  {key:'intoLeft',    x:-41,y:41,  label:'Into/L'},
+  {key:'crossLeft',   x:-58,y:0,   label:'← Cross'},
+  {key:'helpingLeft', x:-41,y:-41, label:'Help/L'}
+];
+const WIND_FACTOR = {
+  helping:-0.55, helpingRight:-0.35, crossRight:0.05, intoRight:0.65,
+  into:1.0, intoLeft:0.65, crossLeft:0.05, helpingLeft:-0.35
+};
+const WIND_AIM_TIP = {
+  crossRight: "Wind is blowing left-to-right — start the ball left of target and let it drift back.",
+  crossLeft: "Wind is blowing right-to-left — start the ball right of target and let it drift back.",
+  intoRight: "Quartering wind into you from the left — take extra club and hold a small fade against it.",
+  intoLeft: "Quartering wind into you from the right — take extra club and hold a small draw against it.",
+  helpingRight: "Wind is helping and pushing left-to-right — expect extra roll to the right.",
+  helpingLeft: "Wind is helping and pushing right-to-left — expect extra roll to the left."
+};
+
+function buildCompass(){
+  const el = document.getElementById('compass');
+  el.innerHTML = '';
+  WIND_POINTS.forEach(p=>{
+    const btn = document.createElement('div');
+    btn.className = 'wpoint' + (windDirActive===p.key ? ' active':'');
+    btn.style.left = `calc(50% + ${p.x}px - 15px)`;
+    btn.style.top = `calc(50% + ${p.y}px - 15px)`;
+    btn.textContent = p.label;
+    btn.addEventListener('click', ()=>{
+      windDirActive = (windDirActive===p.key) ? null : p.key;
+      buildCompass();
+      updatePlanner();
+    });
+    el.appendChild(btn);
+  });
+}
+
+const SHOT_TYPES = [
+  {id:'stock', name:'Stock / Full Swing', desc:'Your normal full-speed swing and trajectory. The default when there\'s no wind, trouble, or trajectory concern to play around.'},
+  {id:'knockdown', name:'Knockdown', desc:'A controlled ¾-swing with the ball played slightly back and an abbreviated finish. Flies lower with less spin than a full shot — the go-to into wind. Flies roughly 10-15% shorter than your stock number, so it usually costs you one extra club.'},
+  {id:'punch', name:'Punch / Low Runner', desc:'An exaggerated knockdown — ball well back, hands forward, minimal wrist hinge, three-quarter length. Stays under wind or tree branches and releases hard on landing, so leave room short of the target.'},
+  {id:'high_soft', name:'High &amp; Soft', desc:'Full swing, ball slightly forward, face a touch open — maximizes height and stopping power. Useful with a helping wind, or into a firm, fast green you need to stop quickly.'},
+  {id:'flop', name:'Flop Shot', desc:'A short-game shot: full-length, low-power swing with a wide-open face. Very high and soft with almost no roll. Use only when short-sided with enough green to work with and a clean lie.'},
+  {id:'bump_run', name:'Bump-and-Run', desc:'A short-game shot: low, running chip played with a mid-iron and minimal air time. The safest option around firm, fast greens or a false front.'},
+  {id:'draw', name:'Controlled Draw', desc:'Right-to-left shot shape (for a right-hander). Useful to work around a dogleg left, or to hold a green that slopes right-to-left.'},
+  {id:'fade', name:'Controlled Fade', desc:'Left-to-right shot shape. Useful to work around a dogleg right, to hold into a right-to-left crosswind, or on a green sloping left-to-right.'}
+];
+
+function suggestShotType(base, windMph, windKey, elevFt){
+  if(base > 0 && base <= 40){
+    return {type:'bump_run', why:'Short-game distance — a low running shot is usually the safest way to control it.'};
+  }
+  if(windKey==='into' && windMph>=15){
+    return {type:'punch', why:'Strong headwind — keep it under the wind rather than fighting through it.'};
+  }
+  if(windKey==='into' && windMph>=7){
+    return {type:'knockdown', why:'Moderate headwind — a controlled, lower-flighted shot holds its line better than a full swing.'};
+  }
+  if(windKey==='helping' && windMph>=8){
+    return {type:'high_soft', why:'Helping wind will flatten your spin — go higher to keep some stopping power.'};
+  }
+  if(windKey==='crossLeft' || windKey==='intoLeft' || windKey==='helpingLeft'){
+    return {type:'draw', why:'Wind is drifting right-to-left — a controlled draw fights it and holds the line.'};
+  }
+  if(windKey==='crossRight' || windKey==='intoRight' || windKey==='helpingRight'){
+    return {type:'fade', why:'Wind is drifting left-to-right — a controlled fade fights it and holds the line.'};
+  }
+  if(elevFt >= 20){
+    return {type:'high_soft', why:'Big uphill shot — extra height helps the ball land soft on the shelf.'};
+  }
+  return {type:'stock', why:'Conditions are neutral — no reason to take the ball off its normal flight.'};
+}
+
+function renderGlossary(){
+  document.getElementById('glossaryGrid').innerHTML = SHOT_TYPES.map(s=>`
+    <div class="gloss-item">
+      <div class="gname">${s.name}</div>
+      <div class="gdesc">${s.desc}</div>
+    </div>`).join('');
+}
+renderGlossary();
+
+function updatePlanner(){
+  const base = parseFloat(document.getElementById('inYards').value) || 0;
+  const elev = parseFloat(document.getElementById('inElev').value) || 0;
+  const wind = parseFloat(document.getElementById('inWind').value) || 0;
+  const temp = parseFloat(document.getElementById('inTemp').value);
+  const tempF = isNaN(temp) ? 70 : temp;
+  const alt = parseFloat(document.getElementById('inAlt').value) || 0;
+
+  const elevAdj = elev/3;
+  const windFactor = windDirActive ? WIND_FACTOR[windDirActive] : 0;
+  const windAdj = base * 0.011 * wind * windFactor;
+  const tempAdj = (70 - tempF) * 0.2;
+  const altAdj = -(base * 0.019 * (alt/1000));
+
+  const adjusted = Math.round(base + elevAdj + windAdj + tempAdj + altAdj);
+  const club = recommendClub(BAG, adjusted);
+
+  document.getElementById('bigYardage').innerHTML = `${adjusted}<span>YDS</span>`;
+  document.getElementById('clubBadge').textContent = club.club;
+
+  const suggestion = suggestShotType(base, wind, windDirActive, elev);
+  const shotDef = SHOT_TYPES.find(s=>s.id===suggestion.type);
+  document.getElementById('shotTypeBadge').innerHTML = `
+    <div class="stname">${shotDef.name}</div>
+    <div class="stdesc"><b style="color:var(--bone);">${suggestion.why}</b> ${shotDef.desc}</div>
+  `;
+
+  document.getElementById('breakdown').innerHTML = `
+    <div>Base yardage &nbsp;<b>${base||0}</b></div>
+    <div>Elevation &nbsp;<b>${elevAdj>=0?'+':''}${round1(elevAdj)}</b></div>
+    <div>Wind &nbsp;<b>${windAdj>=0?'+':''}${round1(windAdj)}</b>${windDirActive?'':' <span style="opacity:.6">(pick a direction)</span>'}</div>
+    <div>Temperature &nbsp;<b>${tempAdj>=0?'+':''}${round1(tempAdj)}</b></div>
+    <div>Altitude &nbsp;<b>${round1(altAdj)}</b></div>
+  `;
+
+  const tips = [];
+  if(wind>=8 && windDirActive==='into') tips.push('Strong headwind — take one extra club and swing at about 80%. Flighting it down holds up better than swinging harder.');
+  if(wind>=6 && windDirActive==='helping') tips.push('Helping wind will flatten spin — expect less stopping power, so plan for extra roll on the green.');
+  if(windDirActive && WIND_AIM_TIP[windDirActive]) tips.push(WIND_AIM_TIP[windDirActive]);
+  if(elev>=15) tips.push('Meaningful uphill shot — ball flies higher and lands soft. Commit to a full, smooth swing with the extra club.');
+  if(elev<=-15) tips.push('Downhill shot — ball flies flatter and releases more. Take less club and let it run to the number.');
+  if(tempF<=50) tips.push('Cold air is dense — the ball will fly noticeably dead. Don\'t be surprised if a "normal" swing comes up short.');
+  if(alt>=3000) tips.push('Thin mountain air — expect extra carry and a flatter ball flight than at sea level.');
+  if(tips.length===0) tips.push('Conditions are fairly neutral — play your stock number with your normal club.');
+
+  document.getElementById('tipsList').innerHTML = tips.map(t=>`<li>${t}</li>`).join('');
+}
+
+['inYards','inElev','inWind','inTemp','inAlt'].forEach(id=>{
+  document.getElementById(id).addEventListener('input', updatePlanner);
+});
+buildCompass();
+
+/* ================= MY BAG ================= */
+function renderBag(){
+  const tbl = document.getElementById('bagTable');
+  tbl.innerHTML = `<thead><tr><th>Club</th><th>Carry (yds)</th><th></th></tr></thead>
+    <tbody>${BAG.map((c,i)=>`
+      <tr>
+        <td class="cname"><input type="text" data-nameidx="${i}" value="${c.club}" style="width:150px; font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:14px; color:var(--bone);"></td>
+        <td><input type="number" data-idx="${i}" value="${c.dist}" min="10" max="350"></td>
+        <td><button class="rm-btn" data-rmidx="${i}" title="Remove club">×</button></td>
+      </tr>`).join('')}</tbody>`;
+  tbl.querySelectorAll('input[data-idx]').forEach(inp=>{
+    inp.addEventListener('input', (e)=>{
+      const idx = +e.target.dataset.idx;
+      BAG[idx].dist = parseFloat(e.target.value) || BAG[idx].dist;
+      updatePlanner();
+      renderHoles();
+    });
+  });
+  tbl.querySelectorAll('input[data-nameidx]').forEach(inp=>{
+    inp.addEventListener('input', (e)=>{
+      const idx = +e.target.dataset.nameidx;
+      BAG[idx].club = e.target.value || BAG[idx].club;
+      updatePlanner();
+      renderHoles();
+    });
+  });
+  tbl.querySelectorAll('.rm-btn').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{
+      const idx = +e.target.dataset.rmidx;
+      if(BAG.length <= 1){ return; } // keep at least one club
+      BAG.splice(idx,1);
+      renderBag();
+      updatePlanner();
+      renderHoles();
+    });
+  });
+}
+document.getElementById('addClubBtn').addEventListener('click', ()=>{
+  const nameEl = document.getElementById('newClubName');
+  const distEl = document.getElementById('newClubDist');
+  const name = nameEl.value.trim();
+  const dist = parseFloat(distEl.value);
+  if(!name || !dist){ return; }
+  BAG.push({club:name, dist:dist});
+  BAG.sort((a,b)=> b.dist - a.dist); // keep longest-to-shortest order like a real bag
+  nameEl.value = '';
+  distEl.value = '';
+  renderBag();
+  updatePlanner();
+  renderHoles();
+});
+document.getElementById('resetBagBtn').addEventListener('click', ()=>{
+  BAG = DEFAULT_BAG.map(c=>({...c}));
+  renderBag();
+  updatePlanner();
+  renderHoles();
+});
+renderBag();
+
+/* ================= SCORECARD SCAN ================= */
+/* Pulls the model's FINAL text block (ignoring any "let me search..." chatter
+   that can appear as earlier text blocks alongside tool calls) and parses JSON
+   out of it, tolerant of stray text or code fences around the object. */
+function extractJSONFromResponse(data){
+  if(data && data.type === 'error'){
+    throw new Error(data.error && data.error.message ? data.error.message : 'API returned an error');
+  }
+  const textBlocks = (data.content || []).filter(c => c.type === 'text');
+  if(textBlocks.length === 0) throw new Error('No text in response');
+  const raw = textBlocks[textBlocks.length - 1].text || '';
+  const cleaned = raw.replace(/```json|```/g, '').trim();
+  const start = cleaned.indexOf('{');
+  const end = cleaned.lastIndexOf('}');
+  if(start === -1 || end === -1 || end < start) throw new Error('No JSON object found in response');
+  return JSON.parse(cleaned.slice(start, end + 1));
+}
+
+function fileToBase64(file){
+  return new Promise((resolve, reject)=>{
+    const r = new FileReader();
+    r.onload = ()=> resolve(r.result.split(',')[1]);
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+}
+
+function updateCustomOptionLabel(){
+  const opt = document.querySelector('#courseSelect option[value="custom"]');
+  if(opt) opt.textContent = COURSES.custom.holes.length ? COURSES.custom.name : 'My Course (custom)';
+}
+
+async function scanScorecard(){
+  const input = document.getElementById('scorecardFiles');
+  const files = Array.from(input.files || []);
+  const statusEl = document.getElementById('scanStatus');
+  const btn = document.getElementById('scanBtn');
+
+  if(files.length === 0){
+    statusEl.style.color = 'var(--flag)';
+    statusEl.textContent = 'Choose at least one scorecard photo or PDF first.';
+    return;
+  }
+
+  btn.disabled = true;
+  statusEl.style.color = 'var(--bone-dim)';
+  statusEl.innerHTML = `<span class="spin"></span>Reading scorecard…`;
+
+  try{
+    const contentBlocks = [];
+    for(const f of files){
+      const b64 = await fileToBase64(f);
+      if(f.type === 'application/pdf'){
+        contentBlocks.push({type:'document', source:{type:'base64', media_type:'application/pdf', data:b64}});
+      } else {
+        contentBlocks.push({type:'image', source:{type:'base64', media_type: f.type || 'image/jpeg', data:b64}});
+      }
+    }
+    contentBlocks.push({type:'text', text:'Extract the hole-by-hole scorecard data as instructed in the system prompt. Respond with JSON only.'});
+
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-6',
+        max_tokens:1500,
+        system:'You read golf scorecard images or PDFs and extract structured hole data. Respond with ONLY valid JSON — no markdown code fences, no commentary, no explanation before or after. Schema: {"courseName": string|null, "holes": [{"n": integer, "par": integer, "yards": integer}]}. Order holes 1 through however many are shown. If multiple tee-box columns are printed, use the longest / back / championship tee distances. If a front-nine and back-nine are given as separate images, merge them in order into one combined list (back nine holes numbered 10-18). Skip OUT, IN, TOTAL, handicap, and stroke-index rows. If a single value is genuinely unclear, give your best reading rather than skipping that hole.',
+        messages:[{role:'user', content: contentBlocks}]
+      })
+    });
+
+    if(!response.ok){ throw new Error('API request failed: ' + response.status); }
+    const data = await response.json();
+    const parsed = extractJSONFromResponse(data);
+
+    if(!parsed.holes || !parsed.holes.length) throw new Error('No holes parsed from response');
+
+    COURSES.custom.holes = parsed.holes.map(h => ({
+      n: h.n, par: h.par, yards: h.yards, note:'', hazards: []
+    }));
+    COURSES.custom.par = COURSES.custom.holes.reduce((s,h)=> s + (h.par||0), 0);
+    COURSES.custom.name = parsed.courseName || 'My Course (scanned)';
+    selectedCourse = 'custom';
+    document.getElementById('courseSelect').value = 'custom';
+    updateCustomOptionLabel();
+    renderHoles();
+
+    statusEl.style.color = 'var(--lcd)';
+    statusEl.textContent = `Loaded ${COURSES.custom.holes.length} holes from "${COURSES.custom.name}". The scan only reads par and yardage — click "Edit tags" on any hole below to add hazards for strategy notes.`;
+  } catch(err){
+    console.error(err);
+    statusEl.style.color = 'var(--flag)';
+    statusEl.textContent = `Couldn't read that scorecard ("${err.message}"). Try a sharper, well-lit photo (or a straight-on PDF), or use the search or manual options.`;
+  } finally {
+    btn.disabled = false;
+  }
+}
+document.getElementById('scanBtn').addEventListener('click', scanScorecard);
+
+/* ================= COURSE STRATEGY ================= */
+function initCourseSelect(){
+  const sel = document.getElementById('courseSelect');
+  sel.innerHTML = `<option value="pebble">Pebble Beach Golf Links</option><option value="custom">My Course (custom)</option>`;
+  sel.value = selectedCourse;
+  sel.addEventListener('change', ()=>{ selectedCourse = sel.value; renderHoles(); });
+}
+initCourseSelect();
+
+function buildHazardChecks(){
+  const wrap = document.getElementById('hazardChecks');
+  wrap.innerHTML = HAZARD_OPTIONS.map(h=>`<span class="chk" data-h="${h}">${h}</span>`).join('');
+  wrap.querySelectorAll('.chk').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      const h = chip.dataset.h;
+      if(activeHazards.has(h)){ activeHazards.delete(h); chip.classList.remove('active'); }
+      else { activeHazards.add(h); chip.classList.add('active'); }
+    });
+  });
+}
+buildHazardChecks();
+
+document.getElementById('addHoleBtn').addEventListener('click', ()=>{
+  const par = parseInt(document.getElementById('bPar').value);
+  const yards = parseFloat(document.getElementById('bYards').value) || 0;
+  const note = document.getElementById('bNote').value.trim();
+  const n = COURSES.custom.holes.length + 1;
+  COURSES.custom.holes.push({n, par, yards, note, hazards:[...activeHazards]});
+  COURSES.custom.par = COURSES.custom.holes.reduce((s,h)=>s+h.par,0);
+  activeHazards = new Set();
+  buildHazardChecks();
+  document.getElementById('bYards').value = 400;
+  document.getElementById('bNote').value = '';
+  selectedCourse = 'custom';
+  document.getElementById('courseSelect').value = 'custom';
+  updateCustomOptionLabel();
+  renderHoles();
+});
+document.getElementById('clearCourseBtn').addEventListener('click', ()=>{
+  COURSES.custom.holes = [];
+  COURSES.custom.par = 0;
+  renderHoles();
+});
+
+function teeShotClub(hole){
+  if(hole.par===3) return null;
+  const tight = hole.hazards.some(h=>/Narrow|Out of Bounds|Water/.test(h));
+  let targetCarry;
+  if(hole.par===5) targetCarry = tight ? Math.min(hole.yards*0.42,225) : Math.min(hole.yards*0.5,250);
+  else targetCarry = tight ? Math.min(hole.yards*0.65,205) : Math.min(hole.yards*0.78,240);
+  return recommendClub(BAG, targetCarry);
+}
+
+function strategyText(hole, tee){
+  const lines = [];
+  const h = hole.hazards;
+  if(hole.par===3){
+    lines.push(`Play directly for the recommended club — there's no tee-shot decision, just commit to the number.`);
+  } else {
+    if(h.includes('Dogleg Left')) lines.push('Favor the right half of the fairway to open your angle into the green.');
+    if(h.includes('Dogleg Right')) lines.push('Favor the left half of the fairway to open your angle into the green.');
+    if(h.includes('Narrow Fairway') || h.includes('Out of Bounds')) lines.push('Prioritize accuracy over max distance off the tee — a controlled 3-wood or iron in play beats a wayward driver.');
+    if(h.includes('Water Left')) lines.push('Bias your tee shot and approach away from the left — a miss right is the safer miss.');
+    if(h.includes('Water Right')) lines.push('Bias your tee shot and approach away from the right — a miss left is the safer miss.');
+    if(h.includes('Fairway Bunkers') && !h.includes('Narrow Fairway')) lines.push('Note the fairway bunker range — take one club less off the tee if it sits at your normal carry distance.');
+  }
+  if(h.includes('Uphill')) lines.push('The hole plays longer than the card number — add a club to your approach.');
+  if(h.includes('Downhill')) lines.push('The hole plays shorter than the card number — take one less club into the green.');
+  if(h.includes('Elevated Green')) lines.push('Green sits above the fairway — flight the approach high and expect it to hold rather than release.');
+  if(h.includes('Greenside Bunkers')) lines.push('Bunkers guard the green — favor the open side and give yourself an uphill look if you miss.');
+  if(lines.length===0) lines.push('A fairly straightforward hole — play to the fat part of the green and take your normal number.');
+  return lines;
+}
+
+let editingHoleIdx = null;
+
+function holeCard(hole, idx){
+  const tee = teeShotClub(hole);
+  const remaining = tee ? Math.max(hole.yards - tee.dist, 30) : hole.yards;
+  const approach = recommendClub(BAG, remaining);
+  const tags = hole.hazards.map(h=>`<span class="htag">${h}</span>`).join('');
+  const lines = strategyText(hole, tee).map(t=>`<p>${t}</p>`).join('');
+  const clubLine = tee
+    ? `Tee: <b>${tee.club}</b> · Approach (~${Math.round(remaining)}y): <b>${approach.club}</b>`
+    : `Club: <b>${approach.club}</b> for ${hole.yards}y`;
+  const isEditing = editingHoleIdx === idx;
+  const editorHtml = isEditing
+    ? `<div class="tag-editor">${HAZARD_OPTIONS.map(h=>`<span class="chk${hole.hazards.includes(h)?' active':''}" data-hole="${idx}" data-h="${h}">${h}</span>`).join('')}</div>`
+    : '';
+  return `<div class="hole-card">
+    <div class="hh"><span class="hnum">Hole ${hole.n}</span><span class="hmeta">Par ${hole.par} · ${hole.yards}y</span></div>
+    ${hole.note ? `<p style="color:var(--bone-dim); font-style:italic;">${hole.note}</p>` : ''}
+    <div class="htags">${tags}</div>
+    ${lines}
+    <div class="club-line">${clubLine}</div>
+    <span class="tag-edit-link" data-toggle="${idx}">${isEditing ? 'Done editing tags' : 'Edit tags'}</span>
+    ${editorHtml}
+  </div>`;
+}
+
+function renderHoles(){
+  const course = COURSES[selectedCourse];
+  document.getElementById('courseMeta').textContent = course.holes.length
+    ? `Par ${course.par} · ${course.holes.reduce((s,h)=>s+h.yards,0)} yards · ${course.holes.length} holes`
+    : '';
+  const holder = document.getElementById('holesHolder');
+  if(course.holes.length===0){
+    holder.innerHTML = `<div class="empty">No holes yet. Scan a scorecard above, or add one manually to build strategy for ${course.name}.</div>`;
+    return;
+  }
+  holder.innerHTML = `<div class="hole-grid">${course.holes.map((h,i)=>holeCard(h,i)).join('')}</div>`;
+
+  holder.querySelectorAll('.tag-edit-link').forEach(link=>{
+    link.addEventListener('click', ()=>{
+      const idx = +link.dataset.toggle;
+      editingHoleIdx = (editingHoleIdx === idx) ? null : idx;
+      renderHoles();
+    });
+  });
+  holder.querySelectorAll('.tag-editor .chk').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      const holeIdx = +chip.dataset.hole;
+      const h = chip.dataset.h;
+      const hole = course.holes[holeIdx];
+      const pos = hole.hazards.indexOf(h);
+      if(pos>=0) hole.hazards.splice(pos,1); else hole.hazards.push(h);
+      renderHoles();
+    });
+  });
+}
+
+/* ================= SCORE TRACKER ================= */
+let ROUNDS = [];
+
+// window.storage only exists inside Claude's artifact runtime. When this file
+// is self-hosted (e.g. GitHub Pages, Netlify) so it can be added to the phone's
+// home screen with its own name/icon, that API isn't present — fall back to
+// the browser's own localStorage so rounds still persist on that device.
+const HAS_CLAUDE_STORAGE = (typeof window !== 'undefined' && !!window.storage);
+
+async function storageGetRounds(){
+  if(HAS_CLAUDE_STORAGE){
+    try{
+      const res = await window.storage.get('golf-rounds', false);
+      return (res && res.value) ? JSON.parse(res.value) : [];
+    } catch(e){
+      return []; // key doesn't exist yet — first time using the tracker
+    }
+  }
+  try{
+    const raw = localStorage.getItem('golf-rounds');
+    return raw ? JSON.parse(raw) : [];
+  } catch(e){
+    return [];
+  }
+}
+
+async function storageSetRounds(rounds){
+  if(HAS_CLAUDE_STORAGE){
+    try{
+      await window.storage.set('golf-rounds', JSON.stringify(rounds), false);
+      return true;
+    } catch(e){
+      console.error('Claude storage save failed', e);
+      return false;
+    }
+  }
+  try{
+    localStorage.setItem('golf-rounds', JSON.stringify(rounds));
+    return true;
+  } catch(e){
+    console.error('localStorage save failed', e);
+    return false;
+  }
+}
+
+async function loadRounds(){
+  ROUNDS = await storageGetRounds();
+  renderRoundHistory();
+  renderHandicap();
+}
+
+async function persistRounds(){
+  const ok = await storageSetRounds(ROUNDS);
+  if(!ok){
+    const statusEl = document.getElementById('roundStatus');
+    if(statusEl){ statusEl.style.color='var(--flag)'; statusEl.textContent='Saved for this session, but persistent storage failed — round may not survive a reload.'; }
+  }
+}
+
+function differential(score, rating, slope){
+  return (score - rating) * 113 / slope;
+}
+
+// Simplified version of the WHS "how many differentials to use" table.
+const HCAP_TABLE = {
+  3:[1,-2.0], 4:[1,-1.0], 5:[1,0.0],
+  6:[2,-1.0], 7:[2,-1.0], 8:[2,0.0],
+  9:[3,-1.0], 10:[3,0.0], 11:[3,0.0],
+  12:[4,0.0], 13:[4,0.0], 14:[5,0.0],
+  15:[5,0.0], 16:[6,0.0], 17:[6,0.0],
+  18:[7,0.0], 19:[8,0.0], 20:[8,0.0]
+};
+
+function computeHandicapIndex(rounds){
+  if(rounds.length < 3) return null;
+  const sorted = [...rounds].sort((a,b)=> new Date(a.date) - new Date(b.date));
+  const last20 = sorted.slice(-20);
+  const diffs = last20.map(r => differential(r.score, r.rating, r.slope)).sort((a,b)=>a-b);
+  const n = last20.length;
+  const [use, adj] = HCAP_TABLE[n] || HCAP_TABLE[20];
+  const lowest = diffs.slice(0, use);
+  const avg = lowest.reduce((s,d)=>s+d,0) / lowest.length;
+  return Math.round((avg*0.96 + adj) * 10) / 10;
+}
+
+function renderHandicap(){
+  const el = document.getElementById('handicapReadout');
+  const idx = computeHandicapIndex(ROUNDS);
+  if(idx===null){
+    el.innerHTML = `<div class="empty">Log at least 3 rounds to estimate a handicap index — ${3-ROUNDS.length} more to go.</div>`;
+    return;
+  }
+  const display = idx <= 0 ? `+${Math.abs(idx).toFixed(1)}` : idx.toFixed(1);
+  el.innerHTML = `<div class="hcap-big">${display}</div>
+    <div class="hcap-note">Estimated from your ${Math.min(ROUNDS.length,20)} most recent round(s) using a simplified version of the World Handicap System formula (differential = (score − course rating) × 113 ÷ slope, averaging your best differentials with a small downward adjustment). This is an unofficial planning estimate, not a verified GHIN handicap.</div>`;
+}
+
+function renderRoundScoreEntry(){
+  const holder = document.getElementById('roundScoreEntry');
+  const course = COURSES[selectedCourse];
+  if(course && course.holes.length > 0){
+    holder.innerHTML = `<label style="display:block; font-family:'Share Tech Mono',monospace; font-size:11px; color:var(--bone-dim); text-transform:uppercase; letter-spacing:.06em; margin:14px 0 6px;">Hole-by-hole — ${course.name}</label>
+      <div class="hole-score-grid">${course.holes.map(h=>`
+        <div class="hs-cell">
+          <div class="hs-num">H${h.n}<span>Par ${h.par}</span></div>
+          <input type="number" class="hs-input" value="${h.par}" min="1" max="15">
+        </div>`).join('')}</div>
+      <div class="hs-total">Round total: <b id="hsTotal">${course.holes.reduce((s,h)=>s+h.par,0)}</b></div>`;
+    holder.querySelectorAll('.hs-input').forEach(inp=>{
+      inp.addEventListener('input', ()=>{
+        let total = 0;
+        holder.querySelectorAll('.hs-input').forEach(i=> total += parseInt(i.value)||0);
+        document.getElementById('hsTotal').textContent = total;
+      });
+    });
+    if(!document.getElementById('rCourse').value){
+      document.getElementById('rCourse').value = course.name;
+    }
+  } else {
+    holder.innerHTML = `<div class="field" style="margin-top:14px;"><label>Total score (18 holes)</label><input type="number" id="rTotalManual" value="90" min="18" max="200"></div>`;
+  }
+}
+
+async function saveRound(){
+  const statusEl = document.getElementById('roundStatus');
+  const date = document.getElementById('rDate').value || new Date().toISOString().slice(0,10);
+  const courseName = document.getElementById('rCourse').value.trim() || 'Unnamed course';
+  const rating = parseFloat(document.getElementById('rRating').value) || 72.0;
+  const slope = parseFloat(document.getElementById('rSlope').value) || 113;
+
+  let score;
+  const manualInput = document.getElementById('rTotalManual');
+  if(manualInput){
+    score = parseInt(manualInput.value);
+  } else {
+    score = 0;
+    document.querySelectorAll('#roundScoreEntry .hs-input').forEach(i => score += parseInt(i.value)||0);
+  }
+
+  if(!score || score < 18){
+    statusEl.style.color = 'var(--flag)';
+    statusEl.textContent = 'Enter a valid score before saving.';
+    return;
+  }
+
+  const diff = Math.round(differential(score, rating, slope) * 10) / 10;
+  ROUNDS.push({date, course:courseName, rating, slope, score, differential:diff});
+  await persistRounds();
+  renderRoundHistory();
+  renderHandicap();
+
+  statusEl.style.color = 'var(--lcd)';
+  statusEl.textContent = `Saved — ${score} at ${courseName} on ${date}.`;
+}
+document.getElementById('saveRoundBtn').addEventListener('click', saveRound);
+
+async function deleteRound(idx){
+  ROUNDS.splice(idx,1);
+  await persistRounds();
+  renderRoundHistory();
+  renderHandicap();
+}
+
+function renderRoundHistory(){
+  const holder = document.getElementById('roundHistory');
+  if(ROUNDS.length===0){
+    holder.innerHTML = `<div class="empty">No rounds logged yet.</div>`;
+    return;
+  }
+  const sorted = [...ROUNDS].map((r,i)=>({...r, _idx:i})).sort((a,b)=> new Date(b.date)-new Date(a.date));
+  holder.innerHTML = `<table class="round-table">
+    <thead><tr><th>Date</th><th>Course</th><th>Score</th><th>Rtg/Slope</th><th>Diff.</th><th></th></tr></thead>
+    <tbody>${sorted.map(r=>`
+      <tr>
+        <td>${r.date}</td>
+        <td class="rc">${r.course}</td>
+        <td>${r.score}</td>
+        <td>${r.rating.toFixed(1)} / ${r.slope}</td>
+        <td>${r.differential.toFixed(1)}</td>
+        <td><button class="rm-btn" data-delidx="${r._idx}" title="Delete round">×</button></td>
+      </tr>`).join('')}</tbody>
+  </table>`;
+  holder.querySelectorAll('.rm-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=> deleteRound(+btn.dataset.delidx));
+  });
+}
+
+document.getElementById('rDate').value = new Date().toISOString().slice(0,10);
+
+/* ================= TABS ================= */
+document.querySelectorAll('.tabbtn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tabbtn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tabpanel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+    if(btn.dataset.tab === 'score') renderRoundScoreEntry();
+  });
+});
+
+/* ================= INIT ================= */
+updatePlanner();
+renderHoles();
+loadRounds();
+</script>
+</body>
+</html>
